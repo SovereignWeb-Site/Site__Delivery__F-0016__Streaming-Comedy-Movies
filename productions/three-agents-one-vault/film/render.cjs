@@ -1,4 +1,4 @@
-// Node.js + Playwright, Chromium, Python 3 and FFmpeg (flite, libx264, AAC).
+// Node.js + Playwright, Chromium, Python 3 and FFmpeg (libx264, AAC), Piper and Jenny (Dioco) voice files.
 const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
@@ -7,13 +7,13 @@ const { once } = require('node:events');
 const { chromium } = require('playwright');
 
 const fps = 15;
-const duration = 78;
+const duration = 86;
 const scratch = mkdtempSync(join(tmpdir(), 'three-agents-render-'));
 const soundtrack = join(scratch, 'soundtrack.wav');
 const output = process.argv[2] || join(__dirname, 'three-agents-one-vault.mp4');
 
 async function render() {
-  execFileSync('python3', [join(__dirname, 'soundtrack.py'), soundtrack], { stdio: 'inherit' });
+  execFileSync(process.env.PIPER_PYTHON || 'python3', [join(__dirname, 'soundtrack.py'), soundtrack], { stdio: 'inherit' });
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
     args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -27,7 +27,7 @@ async function render() {
       '-y', '-hide_banner', '-loglevel', 'error',
       '-framerate', String(fps), '-f', 'image2pipe', '-vcodec', 'mjpeg', '-i', 'pipe:0',
       '-i', soundtrack, '-c:v', 'libx264', '-preset', 'fast', '-crf', '24', '-maxrate', '230k', '-bufsize', '460k',
-      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', output,
+      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '80k', '-movflags', '+faststart', output,
     ], { stdio: ['pipe', 'ignore', 'inherit'] });
     const finished = once(ffmpeg, 'exit');
     try {

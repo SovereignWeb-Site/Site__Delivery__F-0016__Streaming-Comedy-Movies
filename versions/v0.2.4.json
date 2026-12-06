@@ -1,0 +1,25 @@
+{
+  "version": "v0.2.4",
+  "date": "2026-12-06",
+  "title": "Three agents, one vault gets a new voiceover.",
+  "summary": "The second cut uses Jenny (Dioco) neural narration, more space for each caption, and a quieter original score.",
+  "changes": [
+    "Replaced the first cut’s voiceover and lengthened the edit from 78 to 86 seconds.",
+    "Refined the QR handoff and merge scenes.",
+    "Rendered a new compact portrait screening copy with aligned captions and narration."
+  ],
+  "vault": "z4cfqj57",
+  "scope": "Video studio",
+  "commit_subject": "v0.2.4 Improve the documentary narration and second cut",
+  "parent_commit": "5a3380f2b05c3119646bd16777e306121a463626",
+  "reconstructed": false,
+  "files": [
+    "index.html",
+    "VERSION",
+    "versions/index.json",
+    "versions/v0.2.4.json",
+    "productions/three-agents-one-vault/README.md",
+    "productions/three-agents-one-vault/SCRIPT.md",
+    "productions/three-agents-one-vault/film/"
+  ]
+}

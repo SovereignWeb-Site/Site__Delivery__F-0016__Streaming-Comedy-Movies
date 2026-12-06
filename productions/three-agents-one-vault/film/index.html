@@ -20,22 +20,22 @@
 <body>
 <main>
   <div class="screen"><canvas id="frame" width="540" height="960" aria-label="Three agents, one vault documentary animation"></canvas></div>
-  <div class="controls"><button id="play" type="button">Play</button><input id="seek" aria-label="Film position" type="range" min="0" max="78" step=".05" value="0"><output id="time">0:00 / 1:18</output></div>
+  <div class="controls"><button id="play" type="button">Play</button><input id="seek" aria-label="Film position" type="range" min="0" max="86" step=".05" value="0"><output id="time">0:00 / 1:26</output></div>
 </main>
 <script id="story" type="application/json">
 [
-  {"start":0,"title":"Three agents,\none vault","label":"The screening","lines":["Three ChatGPT sessions. One project.","This is how their work reached an iPad."]},
-  {"start":5,"title":"Two gates,\ntwo jobs","label":"The first push","lines":["Dinis started with Codex and an encrypted vault.","The server rejected the first push.","The vault key unlocks files. The access token authorizes uploads."]},
-  {"start":16,"title":"A human carries\nthe handoff","label":"Work Agent joins","lines":["Work Agent shared its public key with Codex.","Dinis carried back a signed, encrypted QR.","The matching private key opens the envelope."]},
-  {"start":28,"title":"A separate\nseal for Dot","label":"Dot joins","lines":["Dot joined the same way.","Each recipient received a separate sealed QR.","When the token changed, each got its own update."]},
-  {"start":40,"title":"Three desks.\nOne history.","label":"The first contributions","lines":["Work added a workspace and began the trailer.","Dot wrote an introduction.","Codex pulled both changes into the same vault."]},
-  {"start":52,"title":"Keep the cut.\nFix the player.","label":"The iPad review","lines":["Dinis spotted the trailer overflowing on iPad.","Work had already rebuilt the trailer.","Codex kept that cut, fixed the player, and pushed the merge."]},
-  {"start":66,"title":"The work\ncomes together","label":"Back at the screening","lines":["Dinis could read the notes and play the trailer.","The vault history shows how the work came together."]}
+  {"start":0,"title":"Three agents,\none vault","label":"The screening","lines":["Three ChatGPT sessions. One project.","Here’s how their work reached an iPad."]},
+  {"start":7,"title":"Two gates,\ntwo jobs","label":"The first push","lines":["Dinis started with Codex and an encrypted vault.","The server rejected the first push.","The vault key opens the files. The access token lets the agent upload."]},
+  {"start":20,"title":"A human carries\nthe handoff","label":"Work Agent joins","lines":["Work Agent sent its public key to Codex.","Dinis carried back a signed, encrypted QR code.","Only the matching private key could open it."]},
+  {"start":33,"title":"A separate\nseal for Dot","label":"Dot joins","lines":["Dot joined the same way, with a key of its own.","When the token changed, Codex made a separate update for each session."]},
+  {"start":45,"title":"Three desks.\nOne history.","label":"The first contributions","lines":["Work began the comedy trailer. Dot wrote an introduction.","Codex pulled the changes and saw both contributions in the vault."]},
+  {"start":58,"title":"Keep the cut.\nFix the player.","label":"The iPad review","lines":["On the iPad, Dinis spotted a clipped frame.","Work had already rebuilt the trailer.","Codex kept Work’s cut, fixed the player, and pushed the merge."]},
+  {"start":72,"title":"The work\ncomes together","label":"Back at the screening","lines":["Dinis could read the notes and play the trailer.","The vault history shows how three sessions made one shared project."]}
 ]
 </script>
 <script>
 'use strict';
-const duration = 78;
+const duration = 86;
 const width = 540;
 const height = 960;
 const canvas = document.getElementById('frame');
@@ -158,13 +158,15 @@ function tablet(x,y,w,h,clipped=false) {
 }
 function artwork(i,local) {
   if(i===0) {
-    tablet(61,405,418,234);
+    const spread=ease(local/3);
+    tablet(61,405-14*spread,418,234);
+    badge('IPAD REVIEW',61,648,mint);
     return;
   }
   if(i===1) {
     terminal(49,392,442,'Vault key','Opens the encrypted contents',mint);
     terminal(49,492,442,'SG/Send token','Authorizes the server request',gold);
-    badge(local<6?'Push rejected · 401':'Updated token · push accepted',49,599,local<6?'#ffb2a6':mint);
+    badge(local<7?'Push rejected · 401':'New token · push accepted',49,599,local<7?'#ffb2a6':mint);
     return;
   }
   if(i===2||i===3) {
@@ -177,6 +179,7 @@ function artwork(i,local) {
     text('Public key  ←',270,511,19,mint,'system-ui',700,'center');
     text('Signed, encrypted QR  →',270,558,19,gold,'system-ui',700,'center');
     text('Dinis carries each handoff between sessions.',48,635,18,muted);
+    if(i===3&&local>6)badge('Token update · new envelope',48,678,gold);
     return;
   }
   if(i===4) {
@@ -192,12 +195,13 @@ function artwork(i,local) {
     return;
   }
   if(i===5) {
-    tablet(48,399,203,191,true);tablet(289,399,203,191);
+    tablet(48,399,203,191,true);
+    ctx.save();ctx.globalAlpha=.38+.62*ease((local-4)/3);tablet(289,399,203,191);ctx.restore();
     badge('Before',48,609,'#ffb2a6');badge('Fits the viewport',289,609,mint);
     trace([[251,495],[280,495]],gold,ease(local/2));
     return;
   }
-  tablet(63,394,414,224);
+  tablet(63,394-10*ease(local/4),414,224);
   ['Codex','Work','Dot'].forEach((label,j)=>{
     const x=112+j*157, color=[mint,gold,'#d8c6ff'][j];
     trace([[x,680],[x,657],[270,635]],color,ease(local/3));
@@ -234,11 +238,12 @@ window.setTime = function(seconds) {
   artwork(i,local);
   ctx.restore();
 
-  const wordTotal=scene.lines.reduce((sum,value)=>sum+value.split(' ').length,0);
+  const narrationWeight=value=>value.split(' ').length+3;
+  const wordTotal=scene.lines.reduce((sum,value)=>sum+narrationWeight(value),0);
   let cursor=0;
   let caption=scene.lines.at(-1);
   for(const value of scene.lines) {
-    cursor+=value.split(' ').length;
+    cursor+=narrationWeight(value);
     if(progress*wordTotal<cursor){caption=value;break;}
   }
   box(46,754,448,101,'#0c1722','#4a6472',10);
@@ -250,7 +255,7 @@ window.setTime = function(seconds) {
 
   const scrub=document.getElementById('seek');
   scrub.value=t;
-  document.getElementById('time').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 1:18';
+  document.getElementById('time').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 1:26';
   return { scene:i, webgl:Boolean(shader) };
 };
 

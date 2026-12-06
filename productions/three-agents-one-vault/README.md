@@ -1,6 +1,6 @@
 # Three agents, one vault
 
-**First screening · 6 December 2026 · v0.2.3**
+**Second screening · 6 December 2026 · v0.2.4**
 
 Three ChatGPT sessions started with separate working copies. By the end, Dinis could open one encrypted vault on his iPad, read each agent’s contribution, play the trailer they worked on, and see how the changes came together. This film follows the steps that made that possible. It ends at the first shared screening and review.
 
@@ -60,8 +60,8 @@ The emotional turn is the moment an agent pulls and sees work it never wrote. Th
 
 ![Three original storyboard panels show a sealed packet, a committed file, and the resulting iPad screening.](images/storyboard-match-cuts.png)
 
-The first cut runs 78 seconds. It uses an original WebGL palette shader and diagram animation, with captioned narration and an original synthesized tone bed. The screening MP4 includes synthetic narration. The interactive WebGL version is a silent, seekable alternate view. In the vault app, go to **Screening → Watch Three agents, one vault**.
+The second cut runs 86 seconds. It uses an original WebGL palette shader and diagram animation, with captioned neural narration and a quieter original tone bed. The screening MP4 uses the Jenny (Dioco) voice via Piper. The interactive WebGL source has the captions and seekable scenes. [Voice attribution](https://github.com/dioco-group/jenny-tts-dataset#readme)
 
-To regenerate the screening file, run `node film/render.cjs` from this production folder with Node, Playwright, Chromium, Python 3 and FFmpeg with flite, H.264 and AAC. The renderer captures the local player at a fixed 15 frames per second using `window.setTime(seconds)`. The soundtrack is synthesized from the same captions used on screen.
+To regenerate the screening file, install Node, Playwright, Chromium, Python 3, `piper-tts` and FFmpeg with H.264 and AAC. Download the Piper `en_GB-jenny_dioco-medium` voice and its adjacent configuration, then run `PIPER_MODEL=/path/to/en_GB-jenny_dioco-medium.onnx node film/render.cjs`. Set `PIPER_PYTHON` to the Python executable with Piper installed if it differs from `python3`. The renderer captures the local player at a fixed 15 frames per second using `window.setTime(seconds)`. The narration uses the same phrases as the captions.
 
-The first cut is ready for Dinis to review. Dot and Work Agent’s assignments remain available for a further pass. The first cut does not claim that those separate sessions reviewed this render.
+The second cut is ready for producer review. Dot and Work Agent’s assignments remain available in [the production handoff](CELL.md).

@@ -1,7 +1,13 @@
 {
   "scope": "UK comedy video studio",
-  "current": "v0.2.3",
+  "current": "v0.2.4",
   "versions": [
+    {
+      "version": "v0.2.4",
+      "date": "2026-12-06",
+      "title": "Three agents, one vault gets a new voiceover.",
+      "path": "versions/v0.2.4.json"
+    },
     {
       "version": "v0.2.3",
       "date": "2026-12-06",
