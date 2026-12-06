@@ -1,0 +1,94 @@
+{
+  "status": "The eight visible rows were checked against the supplied screenshot. Chart ranks are per service.",
+  "region": "UK",
+  "movies": [
+    {
+      "title": "Scene",
+      "platform": "Netflix",
+      "rank": 1,
+      "rating": 8.1,
+      "runtime_minutes": 149,
+      "world": "Neon city",
+      "year": 2026,
+      "hook": "A cop tries to quit. An old case has other plans.",
+      "hook_source": "https://www.netflix.com/gb/title/82685003"
+    },
+    {
+      "title": "Home Alone",
+      "platform": "Disney+",
+      "rank": 1,
+      "rating": 7.5,
+      "runtime_minutes": 103,
+      "world": "Christmas street",
+      "year": 1990,
+      "hook": "Kevin has the house to himself. The burglars picked the wrong night.",
+      "hook_source": "https://thewaltdisneycompany.com/news/lady-and-the-tramp-home-alone-tim-burtons-the-nightmare-before-christmas-and-12-years-a-slave-added-to-national-film-registry/"
+    },
+    {
+      "title": "The Man with the Bag",
+      "platform": "Prime Video",
+      "rank": 1,
+      "rating": 6.2,
+      "runtime_minutes": 114,
+      "world": "Gift factory",
+      "year": 2026,
+      "hook": "Someone stole Santa’s bag. He knows just the thief to call.",
+      "hook_source": "https://www.aboutamazon.com/news/entertainment/the-man-with-the-bag-arnold-schwarzenegger-christmas-movie-prime-video"
+    },
+    {
+      "title": "Steps",
+      "platform": "Netflix",
+      "rank": 2,
+      "rating": 7.2,
+      "runtime_minutes": 107,
+      "world": "Impossible staircase",
+      "year": 2026,
+      "hook": "Cinderella’s stepsisters finally get to tell their side.",
+      "hook_source": "https://www.netflix.com/tudum/articles/steps-cast-release-date"
+    },
+    {
+      "title": "The Gallerist",
+      "platform": "Netflix",
+      "rank": 3,
+      "rating": 6.3,
+      "runtime_minutes": 94,
+      "world": "Gallery",
+      "year": 2026,
+      "hook": "Opening night. A dead body. Could it pass for art?",
+      "hook_source": "https://roadsideattractions.com/filmography/TheGallerist/"
+    },
+    {
+      "title": "In a Holidaze",
+      "platform": "Netflix",
+      "rank": 8,
+      "rating": 6.9,
+      "runtime_minutes": 107,
+      "world": "Winter wonderland",
+      "year": 2026,
+      "hook": "She’s spending Christmas at the cabin. Again. And again.",
+      "hook_source": "https://www.netflix.com/tudum/features/holiday-movies-2026"
+    },
+    {
+      "title": "Guarding Stars",
+      "platform": "Netflix",
+      "rank": 9,
+      "rating": 6.7,
+      "runtime_minutes": 109,
+      "world": "Red carpet",
+      "year": 2026,
+      "hook": "Her holiday assignment? Keep a movie star alive.",
+      "hook_source": "https://www.netflix.com/tudum/articles/leighton-meester-jared-padalecki-bodyguard-adaptation-cast-news-movie-name"
+    },
+    {
+      "title": "Toy Story 5",
+      "platform": "Disney+",
+      "rank": 10,
+      "rating": 8.2,
+      "runtime_minutes": 102,
+      "world": "Toy city",
+      "year": 2026,
+      "hook": "Woody and Buzz have a new rival for playtime. It has a screen.",
+      "hook_source": "https://movies.disney.com/Toy-Story-5"
+    }
+  ]
+}

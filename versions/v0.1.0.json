@@ -1,0 +1,25 @@
+{
+  "version": "v0.1.0",
+  "date": "2026-12-06",
+  "title": "The film becomes the vault homepage.",
+  "summary": "Watch the 64-second promo from the homepage, jump to a film in the eight-chapter programme, or try alternative transitions and title designs.",
+  "changes": [
+    "Screening opens on the 64-second UK comedy promo. The interactive programme gives each film its own chapter.",
+    "In Experiments, compare handovers on the production stills and try different ways to introduce a film title.",
+    "Admin gathers the agent introductions and production references in one place.",
+    "The version in the app header opens this release. Each new studio commit gets its own manually written version file."
+  ],
+  "vault": "z4cfqj57",
+  "scope": "UK comedy video studio",
+  "commit_subject": "v0.1.0 Open the film studio, experiments and admin",
+  "parent_commit": "obj-cas-imm-5d3df1099197",
+  "reconstructed": false,
+  "files": [
+    "index.html",
+    "experiments/index.html",
+    "experiments/titles/index.html",
+    "admin/",
+    "VERSION",
+    "versions/index.json"
+  ]
+}

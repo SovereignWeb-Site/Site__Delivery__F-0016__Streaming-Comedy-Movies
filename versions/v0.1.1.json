@@ -1,0 +1,27 @@
+{
+  "version": "v0.1.1",
+  "date": "2026-12-06",
+  "title": "The second film gets a production brief.",
+  "summary": "The vault README now links the illustrated treatment, 78-second script, references and review assignments for Three agents, one vault.",
+  "changes": [
+    "Add the second film to the vault production workspace.",
+    "Link the treatment to the agent introductions in Admin.",
+    "Refresh the studio pages with the current release record."
+  ],
+  "vault": "z4cfqj57",
+  "scope": "Video studio",
+  "commit_subject": "v0.1.1 Index the three-agent film production",
+  "parent_commit": "obj-cas-imm-634dcac8ca37",
+  "reconstructed": false,
+  "files": [
+    "README.md",
+    "productions/three-agents-one-vault/README.md",
+    "VERSION",
+    "versions/index.json",
+    "versions/v0.1.1.json",
+    "index.html",
+    "experiments/index.html",
+    "experiments/titles/index.html",
+    "productions/uk-comedy-trailer/film/index.html"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entry": "index.html",
+  "present": true,
+  "title": "PrompTugal Studio",
+  "permissions": {
+    "fs": {
+      "read": true
+    }
+  },
+  "hud": {
+    "mode": "minimal"
+  }
+}

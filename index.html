@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201a1d">
+<title>Screening · PrompTugal Studio</title>
+<style>
+:root{color-scheme:dark;--paper:#f7f2e4;--muted:#c4b8b7;--quiet:#a99c9e;--ink:#201a1d;--line:#51464a;--acid:#e5f574;--rose:#d3b4ac;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--paper);background:var(--ink)}
+*{box-sizing:border-box}body{margin:0}button,a,summary{touch-action:manipulation}button{font:inherit;cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--acid);outline-offset:3px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}
+.mast{position:sticky;top:0;z-index:5;background:var(--ink);border-bottom:1px solid var(--line)}.bar,.wrap{width:min(1320px,100%);margin:auto;padding-inline:clamp(18px,4.2vw,72px)}.bar{display:flex;align-items:center;gap:clamp(1rem,3vw,3.2rem);min-height:66px}.brand{display:flex;gap:.66rem;align-items:center;text-decoration:none;white-space:nowrap;font-size:clamp(1.09rem,2.15vw,1.55rem);font-weight:730;letter-spacing:-.052em}.mark{width:1.25em;height:.99em;transform:skew(-10deg);border-radius:2px;background:repeating-linear-gradient(126deg,var(--acid) 0 4px,transparent 4px 8px)}.bar nav{display:flex;align-self:stretch;align-items:stretch;gap:clamp(.65rem,2.5vw,2rem);margin-inline-start:auto}
+.bar nav a{display:flex;align-items:center;position:relative;text-decoration:none;color:var(--muted);font-size:.91rem;font-weight:580;min-height:42px}.bar nav a:hover,.bar nav a[aria-current=page]{color:var(--paper)}.bar nav a[aria-current=page]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--acid)}
+.version{font:660 .84rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:none;color:var(--acid);border:1px solid #687340;border-radius:999px;padding:.55rem .8rem;white-space:nowrap}.version:hover,.version[aria-current=page]{background:var(--acid);color:var(--ink)}
+.wrap{padding-top:clamp(22px,3.6dvh,44px);padding-bottom:3rem}.screen{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5.1vw,88px);align-items:start}.screen-player{margin:0;display:grid;place-items:center;min-width:0}.projector{width:min(100%,calc(38dvh + 48px),450px);aspect-ratio:9/16;background:#2d1c23;border:1px solid #4e4148;box-shadow:0 15px 44px #100b113f;overflow:hidden}.projector video{display:block;width:100%;height:100%;object-fit:contain;background:#261920}.screen-copy{padding-top:clamp(5px,2.9dvh,32px)}
+.eyebrow,.column-label{font-weight:700;font-size:.69rem;letter-spacing:.145em;text-transform:uppercase}.eyebrow{color:var(--acid);margin:0 0 .66rem}.hero,.page-title,.record-title{font-family:Georgia,"Times New Roman",serif;line-height:.97;letter-spacing:-.068em;font-weight:500;text-wrap:balance}.hero{font-size:clamp(3.05rem,5.25vw,5.4rem)}.hero em{font-weight:400;color:var(--rose)}.deck{color:var(--muted);margin:.85rem 0 1.15rem;max-width:52ch}.actions{display:flex;flex-wrap:wrap;gap:.5rem 1.12rem;align-items:center}.play,.text-link{min-height:44px;display:inline-flex;align-items:center;gap:.55rem}.play{background:var(--acid);color:#211e13;font-weight:690;border:0;border-radius:4px;padding:.5rem 1rem}.play:hover{background:#effbb7}.transport-icon{width:0;height:0;border-block:5px solid transparent;border-left:8px solid currentColor;font-size:0}.play[data-playing] .transport-icon{width:8px;height:10px;border:0;border-inline:3px solid currentColor}.text-link{color:var(--paper);text-decoration-color:#88787e;text-underline-offset:.28em}.text-link:hover{color:var(--acid)}
+.programme{margin-top:clamp(16px,3dvh,38px)}.programme .labels{display:flex;align-items:center;justify-content:space-between;padding-bottom:.5rem;color:var(--quiet)}.chapter-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.chapter-list li{border-bottom:1px solid var(--line)}.chapter{border:0;color:var(--paper);background:transparent;display:grid;grid-template-columns:2.1rem minmax(0,1fr) auto;align-items:center;gap:.6rem;text-align:left;width:100%;min-height:clamp(39px,5.1dvh,52px);padding:.42rem .55rem}.chapter:hover{background:#30282d}.chapter[aria-pressed=true]{background:#372d32;box-shadow:inset 2px 0 var(--acid)}.chapter time{font:540 .73rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--rose)}.chapter[aria-pressed=true] time{color:var(--acid)}.chapter strong{font-size:clamp(.94rem,1.45vw,1.12rem);line-height:1.2}.chapter small{font-size:.67rem;color:var(--muted);font-weight:650;letter-spacing:.065em;text-transform:uppercase}
+.page-title{font-size:clamp(2.7rem,5.4vw,5rem)}.page-lead{margin-bottom:1.4rem}.inner{max-width:920px;margin:auto}.frame-host iframe{border:0;display:block;width:100%;height:calc(100dvh - 120px);min-height:400px;background:var(--ink)}#experiments{margin-top:-.5rem}.labs{display:flex;gap:.4rem;margin-bottom:.65rem}.labs a{border:1px solid var(--line);padding:.52rem .9rem;text-decoration:none;border-radius:4px;color:var(--muted)}.labs a[aria-current=page]{background:#363033;color:var(--acid);border-color:#777c43}#experiments iframe{height:calc(100dvh - 155px)}.formatted-list{list-style:none;padding:0;margin:.2rem 0 1.85rem;border-top:1px solid var(--line)}.formatted-list a{display:flex;justify-content:space-between;align-items:center;gap:1.1rem;min-height:53px;border-bottom:1px solid var(--line);padding:.64rem .3rem;text-decoration:none}.formatted-list a::after{content:"→";color:var(--acid)}.formatted-list a:hover span,.formatted-list a[aria-current=page] span{color:var(--acid)}.group-head{margin:1.5rem 0 .55rem;color:var(--muted);font:700 .74rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}.back{color:var(--muted);display:inline-flex;align-items:center;min-height:40px;margin-bottom:.65rem;text-underline-offset:.22em}.document{margin-top:1.3rem;white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.7 ui-monospace,Menlo,monospace}.record{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.38fr);gap:clamp(22px,5vw,72px)}.record-title{font-size:clamp(2.45rem,4.4vw,4.2rem);margin:.55rem 0 1.2rem}.record-meta,.caption{color:var(--muted);font-size:.86rem}.change-list{padding-left:1.1rem}.change-list li+li{margin-top:.65rem}.raw{margin-top:1.15rem;border-top:1px solid var(--line);padding:.6rem 0}.raw summary{cursor:pointer;color:var(--muted);min-height:40px;align-content:center}.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.skip{position:absolute;left:12px;top:-100px;background:var(--acid);color:var(--ink);padding:10px;z-index:10}.skip:focus{top:4px}
+@media(max-width:750px){.bar{gap:.9rem}.screen{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(15px,3vw,25px)}.chapter{gap:.4rem}.text-link{font-size:.9rem}.screen-copy{padding-top:0}.hero{font-size:clamp(2.7rem,6vw,3.2rem)}}
+@media(max-width:620px){.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:0;gap:0 .75rem;padding-top:.5rem}.brand{min-height:37px}.bar nav{grid-column:1/-1;grid-row:2;margin-inline-start:0;gap:1.35rem}.bar .version{grid-row:1;grid-column:2}.bar nav a{min-height:41px}.screen{display:flex;flex-direction:column;gap:0}.screen-copy{display:contents}.screen-head{order:0}.screen-player{order:1;width:100%;margin-top:1rem}.projector{width:min(100%,calc(29dvh + 80px),310px)}.programme{order:2;width:100%;margin-top:1.6rem}.hero{font-size:clamp(2.85rem,10vw,4.3rem)}.eyebrow{margin-bottom:.5rem}.deck{margin:.65rem 0}.chapter{min-height:45px}.record{grid-template-columns:1fr}.wrap{padding-top:20px}.frame-host iframe{height:calc(100dvh - 115px)}#experiments iframe{height:calc(100dvh - 169px)}}@media(max-height:590px) and (min-width:621px){.bar{min-height:52px}.wrap{padding-top:14px}.projector{width:min(100%,calc((100dvh - 87px)*.5625))}.chapter{min-height:32px}.screen-copy{padding-top:0}.programme{margin-top:12px}.deck{margin:.55rem 0}.hero{font-size:3rem}}
+</style></head><body>
+<a href="#main" class="skip">Skip to content</a><header class="mast"><div class="bar">
+<a class="brand" href="#screening" data-sg-native data-route><span aria-hidden="true" class="mark"></span>PrompTugal Studio</a><nav aria-label="Studio"><a href="#screening" data-sg-native data-route>Screening</a><a href="#experiments" data-sg-native data-route>Experiments</a><a href="#admin" data-sg-native data-route>Admin</a></nav>
+<a class="version" id="release-link" href="#versions/v0.2.3" data-sg-native data-route aria-label="Version v0.2.3, view release details">v0.2.3</a>
+</div></header><main class="wrap" id="main" tabindex="-1">
+<section id="screening" class="screen" aria-labelledby="film-title">
+<figure class="screen-player"><div class="projector"><video id="video" controls playsinline preload="metadata" aria-label="Tonight, we laugh. Screening copy"></video></div></figure>
+<div class="screen-copy"><div class="screen-head"><p class="eyebrow">UK streaming · 64 seconds</p><h1 class="hero" id="film-title">Tonight, <em>we laugh.</em></h1><p class="deck">Eight comedies from the UK streaming charts.</p><div class="actions"><button type="button" id="play" class="play"><span class="transport-icon" aria-hidden="true">▶</span><span id="play-label">Play trailer</span></button><a href="#programme" data-sg-native data-route class="text-link">Interactive programme <span aria-hidden="true">›</span></a></div><p id="screening-status" class="caption" role="status"></p></div>
+<div class="programme"><a href="#screening/three-agents" data-sg-native data-route class="text-link">Watch Three agents, one vault <span aria-hidden="true">›</span></a><div class="labels"><h2 class="column-label">Chapters</h2><span class="column-label">Service</span></div><ol id="chapters" class="chapter-list"></ol></div></div></section>
+<section id="agent-film" class="screen" aria-labelledby="agent-film-title" hidden>
+  <figure class="screen-player"><div class="projector">
+    <video id="agent-video" controls playsinline preload="metadata" aria-label="Three agents, one vault screening"></video>
+  </div></figure>
+  <div class="screen-copy">
+    <div class="screen-head">
+      <p class="eyebrow">Documentary · 78 seconds</p>
+      <h1 class="hero" id="agent-film-title">Three agents,<br><em>one vault.</em></h1>
+      <p class="deck">How Codex, Work Agent and Dot used signed QR handoffs and an encrypted vault to bring their work together on an iPad.</p>
+      <div class="actions">
+        <button type="button" id="play-agent" class="play">Play film</button>
+        <a href="#programme" data-sg-native data-route class="text-link">Open UK comedy preview <span aria-hidden="true">›</span></a>
+      </div>
+      <p id="agent-film-status" class="caption" role="status"></p>
+    </div>
+    <div class="programme">
+      <a href="#admin/doc/productions%2Fthree-agents-one-vault%2FREADME.md" data-sg-native data-route class="text-link">Read the production brief <span aria-hidden="true">›</span></a>
+      <a href="#agent-animation" data-sg-native data-route class="text-link">Open the WebGL animation <span aria-hidden="true">›</span></a>
+    </div>
+  </div>
+</section>
+<section id="agent-animation" aria-label="Three agents, one vault WebGL animation" hidden><div class="frame-host"></div></section>
+<section id="experiments" aria-label="Experiments" hidden><nav class="labs" aria-label="Experiment selection"><a href="#experiments/transitions" data-sg-native data-route>Transitions</a><a href="#experiments/titles" data-sg-native data-route>Title treatments</a><a href="#experiments/images" data-sg-native data-route>Image Lab</a></nav><div class="frame-host"></div></section>
+<section id="programme" aria-label="Interactive programme" hidden><div class="frame-host"></div></section>
+<section id="admin" class="inner" aria-labelledby="admin-title" hidden><div class="page-lead"><p class="eyebrow">Production workspace</p><h1 class="page-title" id="admin-title">Admin</h1></div><div id="admin-list"></div></section>
+<section id="admin-document" class="inner" hidden><a href="#admin" class="back" data-sg-native data-route>← Admin</a><h1 class="page-title" id="document-title"></h1><div id="document-body"></div></section>
+<section id="versions" class="inner" aria-label="Version details" hidden><div class="record"><article id="release-body"></article><aside id="history" aria-label="Release history"></aside></div></section>
+</main>
+<template id="trailer-readme"># UK comedy trailer
+
+Build a portrait trailer that takes a viewer through eight comedies on UK streaming services. The camera travels through a single cinema district. A lit window, a present, a staircase and a picture frame carry the viewer from one film’s world into the next. The finished piece should play in a browser with original sound and export as a 1080 × 1920 MP4.
+
+## Watch the photo prototype
+
+Open the vault’s **App** tab for *Tonight, we laugh.* Press **Play** to watch the 64-second screening copy, or open the interactive programme and pick any of the eight films. The version in the top bar opens the release you are viewing. The interactive player embeds every still and plays offline. [Interactive programme](film/index.html) · [Screening MP4](film/uk-comedy-screening.mp4) · [1080 × 1920 master](film/uk-comedy-promo.mp4)
+
+Watch 00:09–00:12 to review the first handover. The lit bars in *Scene* give way to the window in *Home Alone*, with Kevin beside the tree and Harry outside. The remaining chapters use photo transitions while the continuous 3D film is in development.
+
+## Work on the next cut
+
+| Contributor | Next pass |
+| --- | --- |
+| Work Agent | After the window handover is reviewed, carry a present from the Christmas room into the gift-factory scene. |
+| Codex Agent | Check the framing and hooks against the eight source pages. Record public-release permission or choose cleared replacements. |
+| Producer | Play the first handover on a phone with sound and note the moment the Christmas room becomes recognisable. |
+
+### Team screening
+
+The editor, playback tester and render engineer reviewed this cut separately. For the next edit, scrub from 00:16.3 to 00:18.5. Kevin is holding an open box. Its lid gives us a real edge to carry into the next shot, where the current dissolve briefly overlaps the actors’ faces. [Editor’s pass](reviews/trailer-edit.md) · [Tablet playback check](reviews/tablet-playback.md) · [MP4 validation](reviews/portrait-render.md)
+
+The editable player lives in `film/player.template.html`. Edit the film records in `data/movies.json`. Each file in `assets/stills/` has a matching credit, source URL, caption, dimensions and checksum in `assets/manifest.json`. From this project directory, run `python film/build.py` to embed the current stills and rebuild the standalone player. Commit the generated HTML alongside its inputs. For a studio release, update the version files by hand, then run `python admin/build.py` from the vault root to refresh the offline views. Check the result with `python admin/build.py --check`. The build uses Python and Pillow. Record observations from each pass under `reviews/`. Use **Experiments** to compare transition ideas before changing the screening cut. [Photo prototype review](reviews/photo-prototype.md)
+
+To render a fresh MP4 after rebuilding the player, run `python film/export.py film/index.html my-review.mp4`. The exporter uses Python 3.11+, Playwright with Chromium, and FFmpeg with H.264 and AAC support. Each output frame and the soundtrack come from the player’s timeline. Run `python film/make-screening-copy.py my-review.mp4 my-screening.mp4` for the smaller copy used by the Watch view.
+
+### How we check a cut
+
+Keep the film data and template as the editable sources. Build the HTML once, then compare the delivered file and MP4 with a fresh read-only vault clone. Check the opening frame, chapter selection, the 18.5-second seek and playback on the intended device. Record the date, revision, device and what the reviewer saw or heard. The vault app uses its existing read permission for playback. [Coding guide](https://coding.sgit.ai/style/index.html) · [Testing guidance](https://nfrs.sgit.ai/testing/index.html) · [Vault app guidance](https://sgit.ai/docs/guidance/index.html)
+
+## Working files
+
+- **Creative intent and production history.** The supplied handover describes the earlier experiments, Studio references and the target deliverable. [Production debrief](DEBRIEF.md) · [Original handover note](HANDOVER.md)
+- **Chart and evidence.** The screenshot shows eight of 22 matching entries. Keep ranks tied to their services, including the three films ranked first on different platforms. [Film data](data/movies.json) · [Original chart screenshot](data/original-screenshot.png)
+- **Assets and production roles.** The asset manifest records all eight local images and keeps the earlier candidate list for reference. Public-release clearance remains open. [Asset manifest](assets/manifest.json) · [Role briefs](briefs/roles.md) · [Production instructions](AGENTS.md)
+- **Review.** Use the baseline when comparing cuts and the supplied checklist when preparing the export. [Baseline review](reviews/baseline.md) · [Acceptance checklist](reviews/review.md)
+</template>
+<script id="release-fallback" type="application/json">{
+  "version": "v0.2.3",
+  "date": "2026-12-06",
+  "title": "Three agents, one vault joins Screening.",
+  "summary": "The first Three agents, one vault documentary is available alongside the comedy trailer. The vault release sequence now continues above the latest Notebook archive version.",
+  "changes": [
+    "Added a 78-second WebGL film about the QR handoffs, first shared commits, and iPad review.",
+    "The top-right badge points to the current published release. Archived releases retain their original labels.",
+    "The version gate rejects reversals and requires the current release to exceed the Notebook archive."
+  ],
+  "vault": "z4cfqj57",
+  "scope": "Video studio",
+  "commit_subject": "v0.2.3 Screen Three agents, one vault and restore increasing versions",
+  "parent_commit": "obj-cas-imm-125d2f93b2a2",
+  "reconstructed": false,
+  "files": [
+    "AGENTS.md",
+    "VERSION",
+    "admin/check-version.py",
+    "index.html",
+    "versions/index.json",
+    "versions/v0.2.3.json",
+    "productions/three-agents-one-vault/README.md",
+    "productions/three-agents-one-vault/film/",
+    "productions/uk-comedy-trailer/film/index.html",
+    "experiments/index.html",
+    "experiments/titles/index.html",
+    "experiments/images/index.html"
+  ]
+}</script>
+<script id="chapter-fallback" type="application/json">[{"title":"Scene","platform":"Netflix"},{"title":"Home Alone","platform":"Disney+"},{"title":"The Man with the Bag","platform":"Prime Video"},{"title":"Steps","platform":"Netflix"},{"title":"The Gallerist","platform":"Netflix"},{"title":"In a Holidaze","platform":"Netflix"},{"title":"Guarding Stars","platform":"Netflix"},{"title":"Toy Story 5","platform":"Disney+"}]</script>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const root='productions/uk-comedy-trailer/';
+const srcMovie=root+'film/uk-comedy-screening.mp4';
+const agentRoot='productions/three-agents-one-vault/';
+const agentVideo=get('agent-video'),agentPlay=get('play-agent');
+let agentMovieUrl='';
+const bridge=window.sg?.vfs;
+const video=get('video'),currentLink=get('release-link');
+const releaseFallback=JSON.parse(get('release-fallback').textContent);
+let versions={current:releaseFallback.version,versions:[releaseFallback],archives:[{title:'Vault Notebook',path:'versions/notebook-index.json'}]};
+let movies=JSON.parse(get('chapter-fallback').textContent);
+let routeNumber=0,activeRoute='',movieUrl='',rememberedTime=0,requestedTime=null,autoPlay=false;
+const adminGroups=[
+ ['Contributors',[['Work Agent','admin/work-agent/README.md'],['Codex Agent','admin/codex-agent.md'],['Dot Agent','admin/dot-introduction.md'],['Vault introduction','admin/vault-introduction.md']]],
+ ['Three agents, one vault',[['Treatment',agentRoot+'README.md'],['Script',agentRoot+'SCRIPT.md'],['Team and handoffs',agentRoot+'CELL.md']]],
+ ['Production',[['Project notes',root+'README.md'],['Production debrief',root+'DEBRIEF.md'],['Role briefs',root+'briefs/roles.md'],['Editor’s review',root+'reviews/trailer-edit.md'],['Playback review',root+'reviews/tablet-playback.md']]]
+];
+const documents=new Map(adminGroups.flatMap(group=>group[1]).map(([label,path])=>[path,label]));
+const instructionVideos=new Map();
+const pages=['screening','agent-film','agent-animation','programme','experiments','admin','admin-document','versions'];
+function tag(name,text,cls){const e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
+function routeLink(text,route){const a=tag('a');a.href='#'+route;a.dataset.route='';a.dataset.sgNative='';a.append(tag('span',text));return a;}
+function routeForDoc(path){return 'admin/doc/'+encodeURIComponent(path);}
+async function readText(path){
+  if(bridge)return bridge.readText(path);
+  const response=await fetch(path);if(!response.ok)throw new Error('Read failed');return response.text();
+}
+async function mediaSource(path){
+  if(!bridge)return path;
+  const data=await bridge.read(path),bytes=data?.bytes??data?.data??data;
+  const payload=Array.isArray(bytes)?Uint8Array.from(bytes):bytes;
+  if(!(payload instanceof Blob||payload instanceof ArrayBuffer||ArrayBuffer.isView(payload)))throw new Error('Invalid video');
+  const type=({webm:'video/webm',mov:'video/quicktime'})[path.split('.').pop().toLowerCase()]||'video/mp4';
+  return URL.createObjectURL(new Blob([payload],{type}));
+}
+function revoke(url){if(url.startsWith('blob:'))URL.revokeObjectURL(url);}
+function formatTime(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');}
+function drawChapters(){
+  get('chapters').replaceChildren(...movies.map((movie,i)=>{
+    const li=tag('li'),button=tag('button',null,'chapter'),t=4+7*i;
+    button.type='button';button.dataset.time=String(t);
+    button.setAttribute('aria-label',movie.title+' at '+formatTime(t)+', '+movie.platform);
+    button.append(tag('time',formatTime(t)),tag('strong',movie.title),tag('small',movie.platform));li.append(button);return li;
+  }));highlight();
+}
+function highlight(){const t=requestedTime??video.currentTime;const active=t>=4&&t<60?Math.floor((t-4)/7):-1;Array.from(get('chapters').children).forEach((r,i)=>r.firstChild.setAttribute('aria-pressed',String(i===active)));}
+function playState(){const playing=!video.paused&&!video.ended;get('play-label').textContent=playing?'Pause trailer':video.ended?'Replay trailer':'Play trailer';get('play').toggleAttribute('data-playing',playing);}
+function tryPlay(){video.play().catch(()=>{if(activeRoute==='screening')get('screening-status').textContent='Press Play on the video to start.';});}
+function applyPosition(){if(video.readyState<1)return;if(requestedTime!==null){video.currentTime=requestedTime;requestedTime=null;}if(autoPlay){autoPlay=false;tryPlay();}highlight();}
+video.addEventListener('loadedmetadata',applyPosition);video.addEventListener('timeupdate',highlight);
+for(const event of ['play','pause','ended'])video.addEventListener(event,playState);
+get('play').addEventListener('click',()=>{get('screening-status').textContent='';if(!video.paused&&!video.ended){video.pause();return;}if(video.hasAttribute('src'))tryPlay();else{autoPlay=true;get('screening-status').textContent='Loading screening copy…';}});
+get('chapters').addEventListener('click',event=>{const button=event.target.closest('[data-time]');if(button){requestedTime=Number(button.dataset.time);applyPosition();highlight();}});
+async function openAgentFilm(id) {
+  const status=get('agent-film-status');
+  status.textContent='Loading screening copy…';
+  agentPlay.disabled=true;
+  try {
+    const url=await mediaSource(agentRoot+'film/three-agents-one-vault.mp4');
+    if(id!==routeNumber){revoke(url);return;}
+    agentMovieUrl=url;
+    agentVideo.src=url;
+    status.textContent='';
+    agentPlay.disabled=false;
+  } catch {
+    if(id===routeNumber)status.textContent='Unable to load the screening copy. Open the WebGL animation or find the MP4 in Files.';
+  }
+}
+agentPlay.onclick=()=>{
+  if(!agentVideo.paused&&!agentVideo.ended){agentVideo.pause();return;}
+  agentVideo.play().catch(()=>{get('agent-film-status').textContent='Press Play on the video to start.';});
+};
+for(const event of ['play','pause','ended'])agentVideo.addEventListener(event,()=>{
+  agentPlay.textContent=agentVideo.ended?'Replay film':agentVideo.paused?'Play film':'Pause film';
+});
+agentVideo.addEventListener('error',()=>{
+  if(activeRoute==='screening/three-agents'&&agentVideo.hasAttribute('src'))
+    get('agent-film-status').textContent='Unable to play the screening copy. Open the WebGL animation or find the MP4 in Files.';
+});
+function clearMedia(){
+  if(agentVideo.hasAttribute('src')) {
+    agentVideo.pause(); agentVideo.removeAttribute('src'); agentVideo.load();
+    revoke(agentMovieUrl); agentMovieUrl='';
+  }
+  if(video.hasAttribute('src')){rememberedTime=requestedTime??video.currentTime;video.onerror=null;video.pause();video.removeAttribute('src');video.load();}
+  autoPlay=false;requestedTime=null;
+  for(const view of document.querySelectorAll('.frame-host'))view.replaceChildren();
+  get('document-body').querySelector('video')?.pause();get('document-body').replaceChildren();
+  revoke(movieUrl);movieUrl='';
+}
+async function openScreening(id){
+  if (!bridge) { navigate('programme'); return; }
+  get('screening-status').textContent='';requestedTime=rememberedTime||null;playState();highlight();
+  const fallback=()=>{if(id===routeNumber)navigate('programme');};
+  try{const url=await mediaSource(srcMovie);if(id!==routeNumber){revoke(url);return;}
+    movieUrl=url;video.onerror=()=>{if(video.error)fallback();};video.src=url;
+  }catch{fallback();}
+}
+async function openFrame(name,path,title,id,embed){
+  const host=get(name).querySelector('.frame-host');
+  const message=tag('p','Loading '+title.toLowerCase()+'…','caption');host.replaceChildren(message);
+  const frame=document.createElement('iframe');frame.title=title;frame.id=name+'-frame';
+  frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('allow','autoplay; fullscreen');frame.setAttribute('allowfullscreen','');
+  try{
+    if(bridge){
+      const html=await readText(path);if(!html?.trim())throw new Error('Empty document');
+      frame.srcdoc=embed?html.replace(/<html\b/i,'<html data-studio-embedded'):html;
+    }else frame.src=path+(embed?'?embedded=1':'');
+    if(id===routeNumber)host.replaceChildren(frame);
+  }catch{if(id===routeNumber)message.textContent='Could not open '+title.toLowerCase()+'. Open '+path+' in Files.';}
+}
+function displayList(title,items,target){
+  if(!items.length)return;
+  const list=tag('ul',null,'formatted-list');
+  for(const [label,route] of items){const li=tag('li');li.append(routeLink(label,route));list.append(li);}
+  target.append(tag('h2',title,'group-head'),list);
+}
+async function showAdmin(id){
+  const home=get('admin-list');home.replaceChildren();
+  for(const [group,items] of adminGroups)displayList(group,items.map(([n,p])=>[n,routeForDoc(p)]),home);
+  if(!bridge?.list)return;
+  const folders=['','instructions',root.slice(0,-1),root+'film',root+'instructions'];
+  const files=await Promise.all(folders.map(async folder=>{
+    try{const dir=await bridge.list(folder);return (Array.isArray(dir)?dir:dir?.entries??dir?.files??[]).map(entry=>{
+      const path=typeof entry==='string'?entry:entry.path??entry.name;
+      return path&&folder&&!path.startsWith(folder+'/')?folder+'/'+path:path;
+    });}catch{return [];}
+  }));
+  if(id!==routeNumber)return;
+  instructionVideos.clear();
+  for(const path of files.flat()){
+    if(typeof path==='string'&&/\.(mp4|webm|mov|m4v)$/i.test(path)&&![srcMovie,root+'film/uk-comedy-promo.mp4'].includes(path))instructionVideos.set(path,path.split('/').pop());
+  }
+  displayList('Instruction videos',Array.from(instructionVideos,([p,n])=>[n,routeForDoc(p)]),home);
+}
+async function showDocument(path,id){
+  const body=get('document-body');get('document-title').textContent=documents.get(path)||instructionVideos.get(path)||'Document';
+  if(instructionVideos.has(path)){
+    try{const url=await mediaSource(path);if(id!==routeNumber){revoke(url);return;}movieUrl=url;const media=tag('video');media.controls=true;media.playsInline=true;media.style.cssText='width:100%;max-height:70dvh';media.src=url;body.append(media);}catch{if(id===routeNumber)body.textContent='Open this video in Files.';}return;
+  }
+  if(!documents.has(path)){body.textContent='This document is unavailable.';return;}
+  let text;
+  try{text=await readText(path);}
+  catch{
+    if(path===root+'README.md')text=get('trailer-readme').content.textContent;
+    else if(!bridge && location.protocol==='file:'){if(id!==routeNumber)return;const link=tag('a','Open '+documents.get(path),'text-link');link.href=path;body.append(link);return;}
+    else text='Open '+path+' in Files.';
+  }
+  if(id===routeNumber)body.append(tag('pre',text,'document'));
+}
+function compareVersions(left,right){
+  const a=left.slice(1).split('.').map(Number), b=right.slice(1).split('.').map(Number);
+  return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
+}
+function releaseNumber(value){return /^v\d+\.\d+\.\d+$/.test(value);}
+let versionRequest=0;
+async function showVersion(series,version,id){
+  const req=++versionRequest,stillCurrent=()=>id===routeNumber&&req===versionRequest;
+  const body=get('release-body'),history=get('history');body.replaceChildren(tag('p','Loading release…','caption'));history.replaceChildren();
+  const archive=series==='notebook';let index=versions;
+  if(archive){try{index=JSON.parse(await readText('versions/notebook-index.json'));}catch{index={versions:[]};}}
+  if(!stillCurrent())return;
+  displayList('Studio releases',versions.versions.map(item=>[item.version,'versions/'+item.version]),history);
+  if(archive)displayList('Notebook archive',index.versions.map(item=>[item.version,'notebook/'+item.version]),history);
+  else if(versions.archives?.length)displayList('Archive',[['Vault Notebook','notebook']],history);
+  const selected=version||(archive?index.current:versions.current);
+  for(const link of history.querySelectorAll('a'))if(link.getAttribute('href')==='#'+series+'/'+selected)link.setAttribute('aria-current','page');
+  const entry=index.versions.find(item=>item.version===selected);
+  if(!entry||!releaseNumber(selected)){body.replaceChildren(tag('h1','Release unavailable','record-title'));return;}
+  const path=entry.path||'versions/'+selected+'.json';let raw,record;
+  try{raw=await readText(path);record=path.endsWith('.md')?{version:selected,title:'Vault Notebook '+selected,summary:raw}:JSON.parse(raw);}
+  catch{if(!archive&&selected===releaseFallback.version){record=releaseFallback;raw=JSON.stringify(record,null,2);}else{if(stillCurrent())body.replaceChildren(tag('h1',selected,'record-title'),tag('p','Open '+path+' in Files.','deck'));return;}}
+  if(!stillCurrent())return;
+  body.replaceChildren(tag('p',(archive?'Notebook archive':'Studio release')+' · '+selected,'eyebrow'),tag('h1',record.title||selected,'record-title'));
+  if(record.date)body.append(tag('p',record.date,'record-meta'));
+  if(record.summary)body.append(tag('p',record.summary,'deck'));
+  if(record.changes?.length){const list=tag('ul',null,'change-list');for(const change of record.changes)list.append(tag('li',change));body.append(tag('h2','What changed','group-head'),list);}
+  const subject=record.commit_subject||record.notebook_commit||record.commit;
+  const commit=tag('div');
+  if(subject){commit.append(tag('h2','SGit History','group-head'),tag('p',subject));body.append(commit);}
+  const details=tag('details',null,'raw');details.append(tag('summary','View release file'),tag('code',path),tag('pre',raw));body.append(details);
+  if(record.commit_subject&&window.sg?.history?.log){
+    try{const log=await window.sg.history.log({limit:100});const found=Array.isArray(log)&&log.find(c=>c.message?.split('\n')[0]===record.commit_subject);if(found?.id&&stillCurrent())commit.append(tag('code',found.id,'record-meta'));}catch{}
+  }
+}
+function readRoute(){const hash=location.hash.slice(1);return hash&&hash!=='main'?hash:'screening/three-agents';}
+function navigate(route){if(route===activeRoute)return;try{location.hash=route;}catch{}render(route);}
+function render(route){
+  if(route===activeRoute)return;
+  const id=++routeNumber;clearMedia();activeRoute=route;
+  const [section,sub,key]=route.split('/');
+  let page='screening';
+  if(section==='screening'&&sub==='three-agents')page='agent-film';
+  if(section==='agent-animation')page='agent-animation';
+  if(section==='admin')page=sub==='doc'?'admin-document':'admin';
+  if(['experiments','programme'].includes(section))page=section;
+  if(['versions','notebook'].includes(section))page='versions';
+  for(const p of pages)get(p).hidden=p!==page;
+  for(const link of document.querySelectorAll('.bar nav a,.bar .version')){
+    const label=['programme','agent-film','agent-animation'].includes(page)?'screening':page==='admin-document'?'admin':page;
+    if(link===currentLink?label==='versions':link.getAttribute('href')==='#'+label)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  }
+  window.scrollTo(0,0);
+  if(page==='screening')openScreening(id);
+  if(page==='agent-film')openAgentFilm(id);
+  if(page==='agent-animation')openFrame(page,agentRoot+'film/index.html','Three agents, one vault WebGL animation',id,false);
+  if(page==='experiments'){
+    const labs = new Map([
+      ['transitions', ['experiments/index.html', 'Transition experiments']],
+      ['titles', ['experiments/titles/index.html', 'Title treatments']],
+      ['images', ['experiments/images/index.html', 'Image Lab']],
+    ]);
+    const lab = labs.has(sub) ? sub : 'transitions';
+    const [path, title] = labs.get(lab);
+    for(const link of document.querySelectorAll('.labs a')){if(link.getAttribute('href')==='#experiments/'+lab)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+    openFrame(page,path,title,id,true);
+  }
+  if(page==='programme')openFrame(page,root+'film/index.html','Interactive programme',id,false);
+  if(page==='admin')showAdmin(id);
+  if(page==='admin-document'){try{showDocument(decodeURIComponent(key||''),id);}catch{navigate('admin');}}
+  if(page==='versions')showVersion(section,sub,id);
+}
+document.addEventListener('click',event=>{
+  const a=event.target.closest('a[data-route]');if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();navigate(a.getAttribute('href').slice(1));
+});
+window.addEventListener('hashchange',()=>render(readRoute()));
+window.addEventListener('pagehide',()=>{++routeNumber;clearMedia();activeRoute='';});
+window.addEventListener('pageshow',()=>{if(!activeRoute)render(readRoute());});
+drawChapters();render(readRoute());
+(async()=>{try{
+  const result=JSON.parse(await readText('versions/index.json'));if(!releaseNumber(result.current)||!Array.isArray(result.versions)
+    ||result.versions[0]?.version!==result.current
+    ||compareVersions(result.current,releaseFallback.version)<0)return;
+  versions=result;currentLink.textContent=result.current;currentLink.setAttribute('href','#versions/'+result.current);currentLink.setAttribute('aria-label','Version '+result.current+', view release details');
+  const [section,sub]=activeRoute.split('/');if(section==='versions'||section==='notebook')showVersion(section,sub,routeNumber);
+}catch{}})();
+(async()=>{try{const data=JSON.parse(await readText(root+'data/movies.json'));if(data.movies?.length===8){movies=data.movies;drawChapters();}}catch{}})();
+window.parent.postMessage({type:'sg-app-ready'},'*');
+</script></body></html>

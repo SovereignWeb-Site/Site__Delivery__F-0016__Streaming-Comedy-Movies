@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211b1e">
+<title>Tonight, we laugh. · PrompTugal Studio</title>
+<script>if (new URLSearchParams(location.search).get('export') === '1') document.documentElement.classList.add('exporting');</script>
+<style>
+:root {
+  color-scheme: dark;
+  --paper:#f8f1e6;
+  --accent:#edff81;
+  --muted:#c2b6b7;
+  --rule:#53474a;
+  --sans:Arial, Helvetica, sans-serif;
+  --serif:Georgia, 'Times New Roman', serif;
+  font:16px/1.45 var(--sans);
+}
+* {box-sizing:border-box}
+body {margin:0;color:var(--paper);background:#211b1e}
+button,input {font:inherit}
+button {color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+.release-link:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+.wrap {width:min(100% - 64px,1020px);margin:auto}
+.mast {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.brand {display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.04em;font-size:1.28rem}
+.brand i {width:22px;height:18px;display:inline-block;background:repeating-linear-gradient(124deg,transparent 0 4px,var(--accent) 4px 7px);transform:skew(-8deg)}
+.mast small,.kicker,.time,.number,.provider,.section-label {font:600 11px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.mast small {color:var(--muted)}
+.mast-meta {display:flex;align-items:center;gap:clamp(8px,2vw,22px)}
+.release-link {position:relative;min-width:44px;color:var(--accent);font-size:.8rem;text-underline-offset:3px;text-align:center}
+.release-link::after {content:"";position:absolute;inset:-13px 0}
+.release-card {width:min(92vw,34rem);max-height:85vh;max-height:85dvh;overflow:auto;margin:auto;padding:clamp(20px,4vw,32px);border:1px solid var(--rule);color:var(--paper);background:#2c2428;box-shadow:0 16px 60px #100b0db3}
+.release-card::backdrop {background:#120e11bf}
+.release-card h2 {margin:.45rem 0 1rem;font:normal clamp(1.9rem,5vw,2.7rem)/1.05 var(--serif);letter-spacing:-.045em}
+.release-card h3 {margin:1.2rem 0 .3rem;font-size:.9rem}
+.release-card p,.release-card ul {margin:.45rem 0 0}
+.release-card ul {padding-left:1.2rem}
+.release-card li+li {margin-top:.3rem}
+.release-card code {color:var(--muted);overflow-wrap:anywhere}
+.release-card footer {margin-top:1.35rem}
+.layout {display:grid;grid-template-columns:minmax(240px,400px) minmax(300px,1fr);gap:clamp(42px,7vw,96px);align-items:start;padding:36px 0 46px}
+.player {min-width:0}
+.stage {isolation:isolate;position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#1e1019;container-type:inline-size;box-shadow:0 13px 38px #100b0d55}
+.intro,.outro,.scene,.window-pass,.hero-art,.tint {position:absolute;inset:0;overflow:hidden}
+.intro,.outro,.scene {display:none}
+.frame-label,.frame-count {position:absolute;z-index:5;top:4.5%;font:700 2.5cqw/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff9eb;text-shadow:0 1px 7px #16080b}
+.frame-label {left:6%}.frame-count {right:6%;font-variant-numeric:tabular-nums}
+.intro,.outro {background:radial-gradient(ellipse at 85% 48%,#592735,#24151e 68%)}
+.intro-montage {position:absolute;inset:-7% -18% 32%;display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:2.4%;transform:rotate(-10deg) scale(1.04);transform-origin:center}
+.montage-tile {position:relative;background:#38282f;overflow:hidden;border:1px solid #f5e9d044}
+.montage-tile:nth-child(1) {transform:translateY(13%)} .montage-tile:nth-child(3) {transform:translateY(-10%)}
+.montage-tile img {display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.montage-tile.chart {display:grid;place-items:center;background:repeating-linear-gradient(90deg,#3a2930,#3a2930 5px,#35252c 6px,#35252c 8px)}
+.montage-tile.chart img {width:min(12cqw,48px);height:auto}
+.montage-tile:after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1e0c1344,transparent 22%,transparent 70%,#24131acc)}
+.intro-veil {position:absolute;inset:0;background:linear-gradient(180deg,#130c1750 0%,transparent 22%,transparent 34%,#24131baa 56%,#24151ef5 72%,#24151e 100%)}
+.intro-copy {position:absolute;bottom:8.1%;left:7%;right:4%;z-index:3}
+.stage .kicker {font-size:2.65cqw;letter-spacing:.19em;color:var(--accent)}
+.stage h2 {margin:3cqw 0 0;font-family:var(--serif);font-weight:400;line-height:.87;letter-spacing:-.075em;text-wrap:balance}
+.intro h2,.outro h2 {font-size:17.5cqw}
+.stage h2 em {font-weight:400;color:var(--accent)}
+.intro-copy p,.outro-copy p {margin:4.8cqw 0 0;font-size:3.3cqw;line-height:1.35;color:#f3dfdf}
+.stage .ticket-line {width:13cqw;height:2px;background:var(--accent);margin-bottom:4cqw}
+.scene {background:radial-gradient(ellipse at 68% 26%,var(--glow),var(--base) 72%)}
+.hero-art {bottom:19%}
+
+.wash {position:absolute;inset:-5%;background-size:cover;background-position:var(--focus,50% 45%);filter:blur(4cqw) saturate(.7);opacity:.33;pointer-events:none}
+.hero-art.still {inset:9% 0 33%;display:grid;align-items:center}
+.hero-art.still img {width:100%;height:auto;max-height:100%;object-fit:contain;display:block;border-block:1px solid #fff4;box-shadow:0 3cqw 9cqw #120b1366}
+.scene.still .tint {background:linear-gradient(180deg,#150d145e,transparent 18%,transparent 54%,var(--base) 81%)}
+.hero-art.poster {inset:6% 4% 29%;display:grid;place-items:center}
+.hero-art.poster img {max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 4cqw 12cqw #0008;border:1px solid #fff3}
+.hero-art.chart,.hero-art.missing {inset:12% 8% 37%;display:grid;place-items:center}
+.chart-card {text-align:center;padding:3.5cqw;display:grid;gap:3cqw;justify-items:center}
+.chart-card img {width:min(15cqw,56px);height:auto;max-height:22cqw;object-fit:contain}
+.chart-card span {font:600 2.5cqw/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#f0dddd}
+.tint {background:linear-gradient(180deg,#170b1544 0%,transparent 18%,transparent 40%,var(--veil) 64%,var(--base) 83%);pointer-events:none}
+.scene.poster .tint,.scene.chart .tint,.scene.missing .tint {background:linear-gradient(180deg,#1209115e,transparent 15%,transparent 55%,var(--base) 83%)}
+.scene-copy {position:absolute;z-index:3;left:7%;right:6%;bottom:8%;text-shadow:0 1px 12px #19091266}
+.scene-copy .kicker {display:inline-block;border-top:2px solid currentColor;padding-top:2.8cqw}
+.scene-copy h2 {margin-top:3.2cqw;font-size:13.9cqw;line-height:.96}
+.scene-copy h2.long {font-size:11.3cqw}
+.hook {font-size:3.65cqw;line-height:1.3;margin:2.15cqw 0 0;max-width:95%;color:#faeee8;text-wrap:pretty}
+.facts {display:flex;align-items:center;gap:2.3cqw;font-size:3.35cqw;margin:3.9cqw 0 0;color:#f3e9e6}
+.facts i {width:.7cqw;height:.7cqw;border-radius:50%;background:var(--accent)}
+.scene.outgoing .scene-copy {z-index:1}
+.window-pass {display:none;z-index:4;pointer-events:none;border:1.2cqw solid #ffdb9a;box-shadow:inset 0 0 0 .55cqw #7b3e37,0 0 0 .7cqw #6f3e48,0 0 4cqw #ffc0847a}
+.window-pass:before,.window-pass:after {content:"";position:absolute;background:linear-gradient(90deg,#935648,#ffe9af 55%,#975343);box-shadow:0 0 1cqw #e8a5654a}
+.window-pass:before {top:0;bottom:0;left:48%;width:1.4cqw}
+.window-pass:after {left:0;right:0;top:39%;height:1.05cqw}
+.outro .intro-montage {opacity:.65;inset:-3% -25% 39%;transform:rotate(8deg)}
+.outro-copy {position:absolute;left:7%;right:4%;bottom:11%}
+.outro h2 {font-size:15cqw;line-height:.92}
+.controls {margin-top:13px}
+.progress-row {display:flex;align-items:center;gap:12px}
+.time {font-size:10px;letter-spacing:.06em;white-space:nowrap;color:#d9cfd0;font-variant-numeric:tabular-nums}
+input[type=range] {appearance:none;height:24px;min-width:0;flex:1;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track {height:3px;background:linear-gradient(to right,var(--accent) var(--progress),#66585b var(--progress))}
+input[type=range]::-moz-range-track {height:3px;background:#66585b}
+input[type=range]::-moz-range-progress {height:3px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb {appearance:none;width:11px;height:11px;margin-top:-4px;background:var(--accent);border-radius:50%}
+input[type=range]::-moz-range-thumb {width:11px;height:11px;background:var(--accent);border:0;border-radius:50%}
+.actions {display:flex;align-items:center;gap:9px;margin-top:3px}
+.action {display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;min-height:40px;border:1px solid var(--rule);border-radius:3px;background:transparent;font-size:.79rem}
+.action.primary {border-color:var(--accent);background:var(--accent);color:#251b1d;font-weight:bold;min-width:88px}
+.action:hover {border-color:var(--paper)}
+.icon {width:15px;height:15px;display:inline-block;line-height:1;text-align:center;font-size:13px}
+.programme {align-self:center;padding:14px 0 8px}
+.section-label {color:var(--accent);font-size:.68rem}
+h1 {font:normal clamp(3.1rem,5.1vw,5.15rem)/.97 var(--serif);letter-spacing:-.07em;margin:.65rem 0 .7rem;text-wrap:balance}
+h1 em {font-weight:400;color:#d7b8b2}
+.sub {color:#d0c2c2;margin:0 0 1.8rem;font-size:.91rem}
+.chapter-list {border-top:1px solid var(--rule)}
+.chapter {display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:11px;background:transparent;border:0;border-bottom:1px solid var(--rule);width:100%;padding:12px 4px;text-align:left;min-height:44px}
+.chapter[aria-current=true],.chapter:hover {background:#352b2f}
+.chapter[aria-current=true] .number {color:var(--accent)}
+.number {color:#b89898;letter-spacing:.08em}
+.film-name {font-weight:600;font-size:.95rem}
+.provider {font-size:9px;color:#d1c3c1;letter-spacing:.06em;text-align:right}
+.note {color:#c2b5b5;font-size:.75rem;margin-top:1rem}
+@media(min-width:740px) and (max-height:825px) {.layout {grid-template-columns:minmax(240px,min(36vw,calc((100svh - 160px)*.5625))) minmax(300px,1fr);padding:20px 0 25px}.wrap {max-width:940px}.chapter {padding:9px 4px}.sub {margin-bottom:1rem}}
+@media(max-width:739px) {.wrap {width:min(100% - 32px,440px)}.mast {padding:10px 0}.brand {font-size:1.07rem}.brand i {width:17px;height:15px}.mast small {font-size:9px}.layout {display:block;padding:14px 0 28px}.stage {max-width:min(100%,max(248px,calc((100svh - 155px)*.5625)));margin:auto}.controls {max-width:min(100%,max(248px,calc((100svh - 155px)*.5625)));margin:7px auto 0}.programme {padding:25px 0}.programme h1 {font-size:2.8rem}.sub {margin-bottom:1rem}.chapter {padding:11px 4px}}
+@media(prefers-reduced-motion:reduce){* {scroll-behavior:auto}}
+
+/* Fit the portrait frame and controls inside the current SG/App viewport. */
+.wrap {
+  height:100vh;
+  height:100dvh;
+  display:grid;
+  grid-template-rows:auto minmax(0, 1fr);
+}
+.layout {min-height:0;align-items:stretch;padding:12px 0}
+.player {min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.screen {min-width:0;min-height:0;display:grid;place-items:center;container-type:size}
+.screen .stage {width:min(100cqw, 56.25cqh);max-width:none;margin:0}
+.controls {width:min(100%,440px);margin:8px auto 0}
+.programme {align-self:stretch;min-height:0;overflow:auto}
+@media(max-width:739px) {
+  .layout {display:grid;grid-template-rows:minmax(0,100%) auto;gap:16px;overflow:auto}
+  .programme {overflow:visible}
+}
+
+.exporting .mast,.exporting .programme,.exporting .controls {display:none}
+.exporting body,.exporting .wrap,.exporting .layout,.exporting .player {width:100%;height:100%;margin:0;padding:0;display:block}
+.exporting .screen {display:block;container-type:normal}
+.exporting .screen .stage {width:100vw;height:100vh;max-width:none;margin:0;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <span class="brand"><i aria-hidden="true"></i>PrompTugal Studio</span>
+    <div class="mast-meta"><small>UK streaming</small><a id="release-link" class="release-link" href="#release-details" aria-haspopup="dialog" aria-controls="release-details"></a></div>
+  </header>
+  <main class="layout">
+    <section class="player" aria-label="Portrait trailer player">
+      <div class="screen">
+      <div id="stage" class="stage" role="group" aria-label="Trailer frame">
+        <div id="intro" class="intro">
+          <div class="intro-montage" aria-hidden="true"></div><div class="intro-veil"></div>
+          <div class="intro-copy"><div class="ticket-line"></div><div class="kicker">UK comedy</div><h2>Tonight,<br><em>we laugh.</em></h2><p>Eight films · One night</p></div>
+        </div>
+        <div id="scenes"></div>
+        <div id="window-pass" class="window-pass" aria-hidden="true"></div>
+        <div id="outro" class="outro">
+          <div class="intro-montage" aria-hidden="true"></div><div class="intro-veil"></div>
+          <div class="outro-copy"><div class="ticket-line"></div><div class="kicker">UK comedy</div><h2>Less scrolling.<br><em>More laughing.</em></h2><p>Eight films · One night</p></div>
+        </div>
+        <div class="frame-label">PrompTugal Studio</div><div class="frame-count" id="frame-count">UK / Film</div>
+      </div>
+      </div>
+      <div class="controls">
+        <div class="progress-row"><input type="range" id="seek" min="0" max="64" value="0" step=".01" aria-label="Seek through trailer"><span id="time" class="time">0:00 / 1:04</span></div>
+        <div class="actions">
+          <button type="button" id="play" class="action primary"><span class="icon" id="play-icon" aria-hidden="true">▶</span><span id="play-text">Play</span></button>
+          <button type="button" id="sound" class="action" aria-pressed="false"><span id="sound-text">Sound off</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="programme" aria-labelledby="programme-title">
+      <div class="section-label">The programme</div>
+      <h1 id="programme-title">Tonight, <em>we laugh.</em></h1>
+      <p class="sub">Eight comedies from the UK streaming charts. Select a film to jump to its scene.</p>
+      <div id="chapter-list" class="chapter-list"></div>
+      <p id="asset-status" class="note" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+<dialog id="release-details" class="release-card" aria-labelledby="release-title">
+  <div class="section-label"><span id="release-number"></span> · <time id="release-date"></time></div>
+  <h2 id="release-title"></h2>
+  <p id="release-summary"></p>
+  <h3>Changes in this version</h3>
+  <ul id="release-changes"></ul>
+  <h3>In SGit History</h3>
+  <code id="release-commit"></code>
+  <footer><button class="action" type="button" id="release-close" autofocus>Back to the film</button></footer>
+</dialog>
+<script type="application/json" id="promo-data">__PROMO_DATA__</script>
+<script>
+'use strict';
+const { movies, release } = JSON.parse(document.querySelector('#promo-data').textContent);
+const $ = id => document.getElementById(id);
+const INTRO = 4, SCENE = 7, HANDOVER = 1.7, OUTRO = INTRO + SCENE * movies.length, END = OUTRO + 4;
+const colours = [
+  ['#27162a','#94435d'], ['#211a19','#8f4a34'], ['#172822','#477359'], ['#1b1a30','#6976aa'],
+  ['#242019','#94744f'], ['#1b252b','#7693a2'], ['#291821','#9b5366'], ['#1c2334','#6b81b2']
+];
+const timeFormat = time => Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2,'0');
+const limit = (value, min, max) => Math.max(min, Math.min(max, value));
+const ease = x => x*x*(3-2*x);
+const double = n => String(n).padStart(2,'0');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const labels = {still:'Film still', poster:'Film poster', chart:'Chart thumbnail'};
+let current = 0, playing = false, anchor = 0, raf = 0, soundOn = false, synth = null;
+let good = 0, bad = 0, chapterIndex = -2, liveScore = null;
+const sceneNodes = [], nav = [];
+const validImage = m => typeof m.image === 'string' && /^data:image\/(jpeg|png|webp);base64,/i.test(m.image);
+const imageCount = movies.filter(validImage).length;
+function node(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function updateImageStatus() {
+  $('asset-status').textContent = good + ' of ' + imageCount + ' embedded film images loaded' +
+    (bad ? ' · ' + bad + ' image' + (bad === 1 ? '' : 's') + ' could not be decoded.' : '.');
+}
+function makeImage(movie, track = false) {
+  const img = new Image();
+  img.alt = track ? (movie.imageAlt || (labels[movie.imageKind] + ' for ' + movie.title)) : '';
+  if (track) {
+    img.addEventListener('load', () => {good++; updateImageStatus();}, {once:true});
+    img.addEventListener('error', () => {bad++; updateImageStatus();}, {once:true});
+  }
+  img.src = movie.image;
+  return img;
+}
+movies.forEach((movie,i) => {
+  const kind = validImage(movie) && labels[movie.imageKind] ? movie.imageKind : 'missing';
+  const scene = node('div','scene ' + kind);
+  const [base, glow] = colours[i % colours.length];
+  scene.style.setProperty('--base',base);
+  scene.style.setProperty('--glow',glow);
+  scene.style.setProperty('--veil',base+'87');
+  if (movie.focus) scene.style.setProperty('--focus',movie.focus);
+  if (kind === 'still') {
+    const wash = node('div','wash');
+    wash.style.backgroundImage='url("'+movie.image+'")';
+    scene.append(wash);
+  }
+  const art = node('div','hero-art ' + kind);
+  if (kind === 'still' || kind === 'poster') {
+    art.append(makeImage(movie,true));
+  } else {
+    const card = node('div','chart-card');
+    if (kind === 'chart') card.append(makeImage(movie,true));
+    card.append(node('span','',kind === 'chart' ? 'Chart thumbnail' : movie.world));
+    art.append(card);
+  }
+  const copy = node('div','scene-copy');
+  const h = node('h2',movie.title.length > 15 ? 'long' : '',movie.title);
+  const facts = node('p','facts');
+  if (movie.year) facts.append(node('span','',String(movie.year)),node('i'));
+  facts.append(node('span','',movie.rating + ' / 10'),node('i'),node('span','',movie.runtime_minutes + ' min'));
+  copy.append(node('div','kicker',movie.platform + ' chart · #' + movie.rank),h);
+  if (movie.hook) copy.append(node('p','hook',movie.hook));
+  copy.append(facts);
+  scene.append(art,node('div','tint'),copy);
+  $('scenes').append(scene);
+  sceneNodes.push({scene,art,copy,kind});
+  const b = node('button','chapter');
+  b.type = 'button';
+  b.setAttribute('aria-label','Seek to ' + movie.title);
+  b.append(node('span','number',double(i+1)), node('span','film-name',movie.title), node('span','provider',movie.platform));
+  b.addEventListener('click', () => seekTo(INTRO + SCENE*i));
+  $('chapter-list').append(b);
+  nav.push(b);
+});
+const preferred = ['Scene','Home Alone','Toy Story 5','The Gallerist'];
+const montageImages = [...movies].filter(validImage).sort((a,b) => {
+  const order = m => (m.imageKind === 'chart' ? 100 : 0) + (preferred.includes(m.title) ? preferred.indexOf(m.title) : 10);
+  return order(a)-order(b);
+});
+const montages = [...document.querySelectorAll('.intro-montage')];
+for (const montage of montages) {
+  for (let j=0; j<Math.min(3,montageImages.length); j++) {
+    const m=montageImages[j];
+    const tile=node('div','montage-tile' + (m.imageKind==='chart'?' chart':''));
+    const img=makeImage(m);
+    if (m.focus) img.style.objectPosition=m.focus;
+    tile.append(img);montage.append(tile);
+  }
+}
+function showChapter(index) {
+  if (chapterIndex===index) return;
+  chapterIndex=index;
+  nav.forEach((b,i)=>b.setAttribute('aria-current',i===index?'true':'false'));
+  $('frame-count').textContent = index>=0 ? double(index+1)+' / '+double(movies.length) : 'UK / Film';
+  $('stage').setAttribute('aria-label', index>=0 ? movies[index].title : (current < INTRO ? 'Tonight, we laugh.' : 'Less scrolling. More laughing.'));
+}
+function styleScene(i, local, alpha, clip, copyAlpha, z) {
+  const {scene,art,copy,kind}=sceneNodes[i];
+  scene.style.display='block';scene.style.opacity=alpha;scene.style.zIndex=z;scene.style.clipPath=clip;
+  const progress=limit(local/SCENE,0,1);
+  const push = reduced || kind==='chart' || kind==='missing' ? 1 : 1+.029*progress;
+  art.style.transform='scale('+push.toFixed(4)+')';
+  copy.style.opacity=copyAlpha;
+}
+function render() {
+  const intro=current<INTRO, outro=current>=OUTRO;
+  $('intro').style.display=intro?'block':'none';
+  $('outro').style.display=outro?'block':'none';
+  sceneNodes.forEach(({scene})=>scene.style.display='none');
+  const frame=$('window-pass');
+  frame.style.display='none';
+  if (intro || outro) {
+    showChapter(-1);
+    const m=montages[intro?0:1];
+    if (!reduced) m.style.transform='rotate('+(intro?-10:8)+'deg) scale('+(1.04+(intro?current:current-OUTRO)*.013)+')';
+  } else {
+    const i=Math.floor((current-INTRO)/SCENE);
+    const local=current-(INTRO+i*SCENE);
+    const mix=i < movies.length-1 ? ease(limit((local-(SCENE-HANDOVER))/HANDOVER,0,1)) : 0;
+    styleScene(i,local,1,'none',1-mix,1);
+    if (mix>0 && i===0 && !reduced) {
+      // The next street is visible through one window; the four sides cross the frame as the camera enters.
+      const x=64+(50-64)*mix, y=38+(50-38)*mix;
+      const w=2+152*mix, h=2+134*mix;
+      const top=y-h/2, left=x-w/2, bottom=100-y-h/2, right=100-x-w/2;
+      styleScene(i+1,0,1,'inset('+top+'% '+right+'% '+bottom+'% '+left+'%)',limit((mix-.65)/.35,0,1),2);
+      frame.style.display='block';frame.style.inset=top+'% '+right+'% '+bottom+'% '+left+'%';
+      frame.style.opacity=limit(Math.min(mix*12,(1-mix)*5),0,1);
+    } else if (mix>0) {
+      styleScene(i+1,0,mix,'none',limit((mix-.65)/.35,0,1),2);
+    }
+    showChapter(i);
+  }
+  $('seek').value=current;
+  $('seek').style.setProperty('--progress',(current/END*100)+'%');
+  $('seek').setAttribute('aria-valuetext',timeFormat(current)+' of '+timeFormat(END));
+  $('time').textContent=timeFormat(current)+' / '+timeFormat(END);
+}
+function playButton() {
+  $('play-text').textContent=playing?'Pause':current>=END?'Replay':'Play';
+  $('play-icon').textContent=playing?'Ⅱ':'▶';
+}
+function seekTo(value) {
+  current=limit(Number(value)||0,0,END);
+  anchor=performance.now()-current*1000;
+  if (current===END && playing) {playing=false;cancelAnimationFrame(raf);}
+  render();playButton();syncScore();
+}
+// Every cue is tied to film time so seeking and an offline render use the same score.
+const score = [];
+const bass = [48, 53, 50, 55, 48, 53, 51, 55, 48];
+const motif = [0, 7, 10, 5, 2, 7, 3, 10];
+for (let t = 0, beat = 0; t < END - .6; t += .5, beat++) {
+  const chapter = limit(Math.floor((t-INTRO)/SCENE)+1, 0, bass.length-1);
+  const root = bass[chapter];
+  if (beat % 4 === 0) score.push({t, midi:root-12, length:.54, amp:.14, wave:'sine'});
+  if (beat % 4 === 2) score.push({t:t+.025, midi:root+7, length:.14, amp:.035, wave:'triangle'});
+  if (beat % 2 === 1 && (beat % 8 !== 7 || chapter > 2)) {
+    score.push({t:t+.045, midi:root+12+motif[(beat+chapter)%motif.length], length:.38, amp:.059, wave:'sine'});
+  }
+}
+for (let t=INTRO,i=0;t<=OUTRO;t+=SCENE,i++) {
+  const root = bass[Math.min(i+1,bass.length-1)];
+  [0,4,7].forEach((n,j)=>score.push({t:t+j*.07, midi:root+12+n, length:.82, amp:.044, wave:'triangle'}));
+}
+score.push({t:62, midi:60, length:1.6, amp:.09, wave:'sine'});
+function scheduleScore(context, offset = 0) {
+  const bus=context.createGain(), active=[];
+  bus.gain.value=.78;bus.connect(context.destination);
+  const clock=context.currentTime;
+  for(const event of score) {
+    if (event.t < offset || event.t >= END) continue;
+    const at=clock+event.t-offset, dur=Math.min(event.length,END-event.t);
+    const osc=context.createOscillator(), level=context.createGain();
+    osc.type=event.wave;osc.frequency.value=440*Math.pow(2,(event.midi-69)/12);
+    level.gain.setValueAtTime(.0001,at);
+    level.gain.exponentialRampToValueAtTime(event.amp,at+.025);
+    level.gain.exponentialRampToValueAtTime(.0001,at+dur);
+    osc.connect(level).connect(bus);
+    osc.start(at);osc.stop(at+dur+.001);active.push(osc);
+  }
+  return {stop() {bus.disconnect();for(const osc of active) {try {osc.stop();} catch {}}}};
+}
+function syncScore() {
+  if (liveScore) {liveScore.stop();liveScore=null;}
+  if (playing && soundOn && synth?.state === 'running') liveScore=scheduleScore(synth,current);
+}
+function tick(now) {
+  if (!playing) return;
+  current=limit((now-anchor)/1000,0,END);
+  render();
+  if (current>=END) {playing=false;playButton();syncScore();return;}
+  raf=requestAnimationFrame(tick);
+}
+function togglePlayback() {
+  if (playing) {
+    current=limit((performance.now()-anchor)/1000,0,END);playing=false;cancelAnimationFrame(raf);render();
+  } else {
+    if(current>=END) seekTo(0);
+    playing=true;anchor=performance.now()-current*1000;raf=requestAnimationFrame(tick);
+  }
+  playButton();syncScore();
+}
+$('play').addEventListener('click',togglePlayback);
+const releaseDialog=$('release-details');
+const releaseLink=$('release-link');
+releaseLink.textContent=release.version;
+releaseLink.setAttribute('aria-label','View release '+release.version);
+$('release-number').textContent=release.version;
+$('release-date').dateTime=release.date;
+$('release-date').textContent=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(release.date+'T00:00:00Z'));
+$('release-title').textContent=release.title;
+$('release-summary').textContent=release.summary;
+for (const change of release.changes) $('release-changes').append(node('li','',change));
+$('release-commit').textContent=release.commit_subject;
+let resumeAfterRelease=false;
+function openRelease() {
+  if (releaseDialog.open || document.documentElement.classList.contains('exporting')) return;
+  resumeAfterRelease=playing;
+  if (playing) togglePlayback();
+  releaseDialog.showModal();
+}
+releaseLink.addEventListener('click',event=>{
+  event.preventDefault();
+  openRelease();
+});
+$('release-close').addEventListener('click',()=>releaseDialog.close());
+releaseDialog.addEventListener('close',()=>{
+  if (resumeAfterRelease) togglePlayback();
+  resumeAfterRelease=false;
+  releaseLink.focus({preventScroll:true});
+});
+$('seek').max=END;
+$('seek').addEventListener('input',e=>seekTo(e.target.value));
+$('sound').addEventListener('click',async()=>{
+  try {
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if (!Audio) throw Error('Audio unavailable');
+    if (!synth) synth=new Audio();
+    if (soundOn) {soundOn=false;await synth.suspend();}
+    else {await synth.resume();soundOn=true;}
+    syncScore();
+    $('sound-text').textContent=soundOn?'Sound on':'Sound off';
+    $('sound').setAttribute('aria-pressed',String(soundOn));
+  } catch { $('sound-text').textContent='Sound unavailable'; }
+});
+window.promoExport = {
+  duration: END,
+  frame: $('stage'),
+  seek: seekTo,
+  scheduleAudio: context => scheduleScore(context,0)
+};
+updateImageStatus();
+render();
+if (location.hash==='#release-details') openRelease();
+</script>
+</body>
+</html>

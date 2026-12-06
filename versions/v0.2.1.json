@@ -1,0 +1,30 @@
+{
+  "version": "v0.2.1",
+  "date": "2026-12-06",
+  "commit": "obj-cas-imm-5bbe784ac37d",
+  "commit_role": "Media and source commit for this screening",
+  "vault": "z4cfqj57",
+  "scope": "Vault Notebook screening release",
+  "reconstructed": false,
+  "title": "The Notebook opens on the 64-second UK comedy promo.",
+  "summary": "Watch the portrait MP4 with sound or open the interactive player to jump between the eight films.",
+  "changes": [
+    "index.html plays the MP4 in the responsive Watch view, falls back to the interactive cut when needed, and links to these release notes.",
+    "productions/uk-comedy-trailer/film/uk-comedy-promo.mp4 carries the screening cut.",
+    "productions/uk-comedy-trailer/film/index.html includes the interactive cut with embedded stills.",
+    "productions/uk-comedy-trailer/film/export.py exports the player timeline and score to MP4.",
+    "productions/uk-comedy-trailer/reviews/ contains the editor, tablet playback and render reviews."
+  ],
+  "basis": [
+    {
+      "commit": "obj-cas-imm-89a31315231d",
+      "change": "Responsive Notebook layout and document navigation in v0.2.0."
+    },
+    {
+      "commit": "obj-cas-imm-e2cc07f62e6e",
+      "change": "Responsive eight-image interactive player."
+    }
+  ],
+  "notebook_commit": "obj-cas-imm-dee7baa8b656",
+  "verification": "productions/uk-comedy-trailer/reviews/tablet-playback.md"
+}

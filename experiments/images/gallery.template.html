@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Lab · PrompTugal Studio</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #201b1f;
+  --ink: #f7f0e6;
+  --muted: #c9bebf;
+  --rule: #574e52;
+  --lime: #eafa89;
+  --rose: #dec4bd;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, .mast { max-width: 1360px; margin: auto; padding-inline: clamp(16px,4vw,54px); }
+.mast { display:flex; align-items:center; justify-content:space-between; min-height:58px; border-bottom:1px solid var(--rule); font-weight:bold; }
+html[data-studio-embedded] .mast, .studio-embedded .mast { display:none; }
+button, summary { cursor: pointer; font: inherit; color: inherit; }
+button { background: transparent; border: 0; }
+button:focus-visible, summary:focus-visible { outline:3px solid var(--lime); outline-offset:3px; }
+.version { padding:9px 12px; font-size:.82rem; border:1px solid var(--rule); border-radius:22px; color:var(--lime); }
+main { padding-block:clamp(18px,3.6vh,36px); }
+h1, h2, h3, p, figure { margin:0; }
+h1 { font:400 clamp(43px,6.1vw,78px)/1 Georgia,serif; letter-spacing:-.06em; }
+h1 em { color:var(--rose); font-weight:400; }
+.intro { margin:9px 0 clamp(18px,3.2vh,34px); font-size:clamp(.95rem,1.5vw,1.08rem); line-height:1.48; color:var(--muted); }
+.board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.9vw,28px); }
+.shot { min-width:0; }
+.frame { display:block; position:relative; padding:0; width:100%; border:1px solid var(--rule); background:#161315; }
+.frame:hover { border-color:var(--lime); }
+.frame img { display:block; width:100%; height:clamp(190px,44vh,470px); height:clamp(190px,44dvh,470px); object-fit:contain; }
+.frame::after { content:'+'; position:absolute; right:9px; bottom:9px; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid #ece5d89c; color:white; background:#211b1bc9; font-size:19px; line-height:1; }
+.beat { display:block; margin:14px 0 5px; color:var(--lime); font-weight:700; font-size:.67rem; letter-spacing:.11em; text-transform:uppercase; line-height:1.45; }
+.shot h2 { font:400 clamp(20px,2.35vw,33px)/1.13 Georgia,serif; letter-spacing:-.035em; }
+.shot figcaption p, .detail-note { color:var(--muted); font-size:.93rem; margin-top:7px; line-height:1.45; }
+dialog { border:1px solid var(--rule); background:var(--ground); color:var(--ink); padding:0; max-width:min(1100px,96vw); max-height:94vh; max-height:94dvh; }
+dialog::backdrop { background:#100c10d9; }
+.dialog-top { display:flex; align-items:center; gap:12px; justify-content:space-between; padding:9px clamp(14px,2vw,24px); border-bottom:1px solid var(--rule); }
+.dialog-top p { color:var(--rose); font-size:.8rem; }
+.dialog-btn { border:1px solid var(--rule); border-radius:4px; min-height:42px; padding:7px 14px; font-size:.9rem; }
+.dialog-btn:hover { border-color:var(--ink); }
+.dialog-btn:disabled { opacity:.36; cursor:default; }
+#inspect { width:min(1070px,96vw); }
+.detail-body { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(200px,1fr); align-items:center; gap:clamp(16px,3vw,38px); padding:clamp(12px,2.5vh,26px); }
+.detail-image { display:block; width:100%; height:min(66vh,700px); height:min(66dvh,700px); object-fit:contain; background:#161315; }
+.detail-body section { min-width:0; }
+.detail-body .beat { margin-top:0; }
+.detail-body h2,#release-title { font:normal clamp(26px,3.6vw,46px)/1.05 Georgia,serif; letter-spacing:-.04em; }
+details { border-top:1px solid var(--rule); margin-top:18px; }
+summary { padding:14px 0; font-size:.85rem; }
+details p { font-size:.86rem; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; }
+.frame-nav { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+#release { width:min(540px,92vw); }
+.release-body { padding:22px; line-height:1.5; }
+.release-body h2 { margin:8px 0 12px; }
+.release-body time { color:var(--rose); font-size:.85rem; }
+.release-body li { margin-block:6px; }
+@media (max-width:600px) {
+  .mast { min-height:50px; }
+  .board { grid-template-columns:1fr; gap:24px; }
+  .frame img { height:auto; max-height:65vh; max-height:65dvh; }
+  .beat { margin-top:9px; }
+  .detail-body { display:block; }
+  .detail-image { height:auto; max-height:48vh; max-height:48dvh; }
+  .detail-body section { margin-top:12px; }
+  .intro { margin-bottom:18px; }
+}
+</style>
+</head>
+<body>
+<header class="mast"><span>PrompTugal Studio</span><button class="version" type="button" id="version">Release details</button></header>
+<main>
+<h1>Image <em>lab</em></h1>
+<p class="intro">Three AI-generated concept frames explore the gift-box handover. Select a frame to inspect the shot.</p>
+<div class="board" id="storyboard" aria-label="Gift-box storyboard"></div>
+</main>
+<dialog id="inspect" aria-labelledby="detail-title">
+  <div class="dialog-top"><p id="detail-count"></p><button class="dialog-btn" id="close-inspect" type="button">Close</button></div>
+  <div class="detail-body">
+    <img id="detail-image" class="detail-image" alt="">
+    <section><span class="beat" id="detail-beat"></span><h2 id="detail-title"></h2><p class="detail-note" id="detail-note"></p>
+      <nav class="frame-nav" aria-label="Storyboard frames"><button class="dialog-btn" id="previous" type="button">Previous frame</button><button class="dialog-btn" id="next" type="button">Next frame</button></nav>
+      <details id="prompt-details"><summary>Generation prompt</summary><p id="detail-prompt"></p></details>
+    </section>
+  </div>
+</dialog>
+<dialog id="release" aria-labelledby="release-title">
+  <div class="dialog-top"><p id="release-version"></p><button class="dialog-btn" id="close-release" type="button">Close</button></div>
+  <div class="release-body"><time></time><h2 id="release-title"></h2><p id="release-summary"></p><ul id="changes"></ul></div>
+</dialog>
+<script id="release-data" type="application/json">__RELEASE__</script>
+<script id="frame-data" type="application/json">__FRAMES__</script>
+<script>
+const get = id => document.getElementById(id);
+const frames = JSON.parse(get('frame-data').textContent);
+const release = JSON.parse(get('release-data').textContent);
+const inspector = get('inspect');
+let selected = 0;
+
+if (new URLSearchParams(location.search).get('embedded') === '1') {
+  document.documentElement.classList.add('studio-embedded');
+}
+function element(tagName, text, className) {
+  const node = document.createElement(tagName);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function setImage(image, shot) {
+  image.width = shot.width;
+  image.height = shot.height;
+  image.alt = shot.alt;
+  image.src = shot.image;
+}
+function inspectShot(index) {
+  if (index < 0 || index >= frames.length) return;
+  selected = index;
+  const shot = frames[index];
+  setImage(get('detail-image'), shot);
+  get('detail-count').textContent = 'Frame ' + (index + 1) + ' of ' + frames.length;
+  for (const field of ['beat','title','note','prompt']) get('detail-' + field).textContent = shot[field];
+  get('previous').disabled = index === 0;
+  get('next').disabled = index === frames.length - 1;
+  get('prompt-details').open = false;
+  if (!inspector.open) inspector.showModal();
+}
+frames.forEach((shot,index) => {
+  const figure = element('figure', undefined, 'shot');
+  const button = element('button', undefined, 'frame');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Inspect ' + shot.title);
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-controls', 'inspect');
+  const image = element('img');
+  setImage(image, shot);
+  button.append(image);
+  button.addEventListener('click', () => inspectShot(index));
+  const caption = element('figcaption');
+  caption.append(element('span',shot.beat,'beat'), element('h2',shot.title), element('p',shot.note));
+  figure.append(button,caption);
+  get('storyboard').append(figure);
+});
+get('previous').addEventListener('click', () => inspectShot(selected - 1));
+get('next').addEventListener('click', () => inspectShot(selected + 1));
+get('close-inspect').addEventListener('click', () => inspector.close());
+inspector.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    inspectShot(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+get('version').textContent = release.version;
+get('version').setAttribute('aria-label', 'Release details for ' + release.version);
+get('version').addEventListener('click', () => get('release').showModal());
+get('close-release').addEventListener('click', () => get('release').close());
+get('release-version').textContent = release.version;
+get('release-title').textContent = release.title;
+get('release-summary').textContent = release.summary;
+get('release').querySelector('time').dateTime = release.date;
+get('release').querySelector('time').textContent = release.date;
+for (const change of release.changes) get('changes').append(element('li',change));
+</script>
+</body>
+</html>

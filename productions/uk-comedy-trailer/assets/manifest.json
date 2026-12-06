@@ -1,0 +1,268 @@
+{
+  "status": "Original geometric stand-ins for the public collaboration checkout.",
+  "candidates": [
+    {
+      "title": "Home Alone",
+      "url": "https://images.squarespace-cdn.com/content/v1/608dfe2b1aa87260966bfacf/1766298534415-ANJI0REE9XVXGCKJT7M6/macaulay-culkin-joe-pesci-in-home-alone.jpg",
+      "local_path": null
+    },
+    {
+      "title": "The Man with the Bag",
+      "url": "https://www.cheatsheet.com/wp-content/uploads/2025/02/Alan-Ritchson-The-Man-With-theBag.webp",
+      "local_path": null
+    },
+    {
+      "title": "The Gallerist",
+      "url": "https://images.squarespace-cdn.com/content/v1/65c1a54efb10480185732c60/bcf04109-92e7-4052-b6d9-380ea9cf5f42/The_Gallerist-Still_1.jpg",
+      "local_path": null
+    },
+    {
+      "title": "Toy Story 5",
+      "url": "https://cdnph.upi.com/sv/ph/og/i/4711771525632/2026/1/17715260882968/v1.5/Woody-returns-to-save-Toy-Story-5-from-tablets.jpg",
+      "local_path": null
+    }
+  ],
+  "research_pages": [
+    "https://www.impawards.com/1990/home_alone_gallery.html",
+    "https://www.roadsideattractionspublicity.com/filmography/the-gallerist",
+    "https://pixarpost.com/2026/05/toy-story-5-movie-posters.html",
+    "https://onesheet.org/movie/guarding-stars-2026/"
+  ],
+  "review_use": "The referenced source stills and photographic renders remain in the vault. This checkout uses original graphic plates.",
+  "stills": [
+    {
+      "title": "Scene",
+      "local_path": "assets/stand-ins/scene.jpg",
+      "sha256": "e466b84040de188fb1177bc78a4bfe25a5e72d71144f1d066a57663f77704118",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for Scene.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    },
+    {
+      "title": "Home Alone",
+      "local_path": "assets/stand-ins/home-alone.jpg",
+      "sha256": "d8deb9ca74719471d81a957397a3e3b27fcf027203e8aea70d7a4de9ee2a7901",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for Home Alone.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    },
+    {
+      "title": "The Man with the Bag",
+      "local_path": "assets/stand-ins/the-man-with-the-bag.jpg",
+      "sha256": "6538be3b8b22f48b20ee1317b947b3fd94ec19ab149e5e978b39d849c90d3931",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for The Man with the Bag.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    },
+    {
+      "title": "Steps",
+      "local_path": "assets/stand-ins/steps.jpg",
+      "sha256": "42bdb1b2372ff366b9128f68004e5c36b5c83771a5c742e9d8e35fa17005cdd7",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for Steps.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    },
+    {
+      "title": "The Gallerist",
+      "local_path": "assets/stand-ins/the-gallerist.jpg",
+      "sha256": "470938f059a9c4a38f8cdaacee121001e83c93da8f318c7cffdc635a3fd275e4",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for The Gallerist.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    },
+    {
+      "title": "In a Holidaze",
+      "local_path": "assets/stand-ins/in-a-holidaze.jpg",
+      "sha256": "2535bce6781a963d1b96da09e0e3cde3628b59355a37840046d62369dcd9860f",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for In a Holidaze.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    },
+    {
+      "title": "Guarding Stars",
+      "local_path": "assets/stand-ins/guarding-stars.jpg",
+      "sha256": "776ccdbe784ad2ffc8966158a2e2216f1deee1cf54eb673ea3ec9b4232cc74fe",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for Guarding Stars.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    },
+    {
+      "title": "Toy Story 5",
+      "local_path": "assets/stand-ins/toy-story-5.jpg",
+      "sha256": "64723b74fb2819bfec48e3e35e9d510c60ba45f14ec50b09d33f24085c5d21e2",
+      "kind": "original graphic stand-in",
+      "width": 800,
+      "height": 600,
+      "alt": "Original geometric stand-in for Toy Story 5.",
+      "focus": "50% 50%",
+      "credit": "PrompTugal Studio collaboration preview"
+    }
+  ],
+  "reference_stills": [
+    {
+      "title": "Scene",
+      "kind": "title artwork",
+      "width": 1280,
+      "height": 720,
+      "bytes": 171488,
+      "alt": "A man in dark clothing walks down a blue-lit barred corridor, framed by hands reaching through bars.",
+      "focus": "57% 48%",
+      "credit": "Netflix UK title artwork; no individual photographer credit shown.",
+      "source_page": "https://www.netflix.com/gb/title/82685003",
+      "source_image": "https://occ-0-4249-1168.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABU2gRnMt23H8hYeAXmFmYXRyRDQ35h5mT3lIrwrYF0ZNSxI7PPM073sUNSaY6X8EabeLn86DhzrnxkcR38ngGdMaVveY8hroLsH-.jpg?r=292",
+      "source_dimensions": [
+        1280,
+        720
+      ],
+      "source_sha256": "adca73c9c944e1556e5b634f20678a9a9ad86037e446892d03b95b3bdc1944fe",
+      "retrieved": "2026-12-06"
+    },
+    {
+      "title": "Home Alone",
+      "kind": "publicity still",
+      "width": 1024,
+      "height": 770,
+      "bytes": 124149,
+      "alt": "Kevin holds an open box beside a decorated tree while Harry looks through the window.",
+      "focus": "62% 45%",
+      "credit": "Film still published by The Walt Disney Company; Home Alone is a 20th Century film. Photographer not individually identified on page.",
+      "source_page": "https://thewaltdisneycompany.com/news/lady-and-the-tramp-home-alone-tim-burtons-the-nightmare-before-christmas-and-12-years-a-slave-added-to-national-film-registry/",
+      "source_image": "https://thewaltdisneycompany.com/app/uploads/2023/12/1920_04_Culture_Homealone_MSDHOAL_EC004-1024x770.jpg",
+      "source_dimensions": [
+        1024,
+        770
+      ],
+      "source_sha256": "788812cb13b73997fae16e11a3f2450b5d79538d0bff7d500106564068bb4685",
+      "retrieved": "2026-12-06"
+    },
+    {
+      "title": "The Man with the Bag",
+      "kind": "cast publicity photo",
+      "width": 1600,
+      "height": 900,
+      "bytes": 277522,
+      "alt": "Cast publicity photograph of Alan Ritchson (left) and Arnold Schwarzenegger in a Christmas-decorated interior.",
+      "focus": "52% 44%",
+      "credit": "About Amazon / Prime Video; photographer not credited on the source page",
+      "source_page": "https://www.aboutamazon.com/news/entertainment/the-man-with-the-bag-arnold-schwarzenegger-christmas-movie-prime-video",
+      "source_image": "https://assets.aboutamazon.com/db/29/ab0b5beb4e1898cbaa90eb026709/amazon-primevideo-themanwiththebag-amazonnews-cdlt-09292026.png",
+      "source_dimensions": [
+        2000,
+        1125
+      ],
+      "source_sha256": "7b5a2f663a76814c37adedf08f8b84ecadf29cc662bc02e64ab4c6b1d140f36e",
+      "retrieved": "2026-12-06"
+    },
+    {
+      "title": "Steps",
+      "kind": "publicity still",
+      "width": 1200,
+      "height": 649,
+      "bytes": 109088,
+      "alt": "A dark-haired animated stepsister in purple holds a sparkling wand in a warmly lit hall with twin staircases.",
+      "focus": "52% 46%",
+      "credit": "Netflix / Tudum, film still; no individual artist credit shown.",
+      "source_page": "https://www.netflix.com/tudum/articles/steps-cast-release-date",
+      "source_image": "https://dnm.nflximg.net/api/v6/a01MIaQTUgSJoLaS_OCn68Eg3hU/AAAAQdif-lpAab68ZbwoiSHdFs4e2XgstZfAjgwQVjkB8dC5hFwE8hgPD-zVcKxRxOc-gGjccY8tmJ8v5Abs5cfO1UdnO41yIQbFJGm0qP0Rq7TLSYBdk3q6G2SK1wblvIuoTyomclRk1Rk_Yu0iRefRls8v.jpg?r=283",
+      "source_dimensions": [
+        1200,
+        649
+      ],
+      "source_sha256": "bece53d205e363bd23cee9dfa6fa762df46aed5061276c35f43ec1ece0b3e695",
+      "retrieved": "2026-12-06"
+    },
+    {
+      "title": "The Gallerist",
+      "kind": "publicity still",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 161817,
+      "alt": "Natalie Portman in the left foreground and Jenna Ortega in glasses at the gallery.",
+      "focus": "48% 42%",
+      "credit": "Courtesy of Roadside Attractions",
+      "source_page": "https://www.roadsideattractionspublicity.com/filmography/the-gallerist",
+      "source_image": "https://roadsideattractionspublicity.com/strapi/uploads/TG_01519_R_d9bb275f3b.jpg",
+      "source_dimensions": [
+        3993,
+        2662
+      ],
+      "source_sha256": "365e53aa8125f8b8302f2ebe4c20e3b115885d20f58f9acd567d4676a1cdb5bd",
+      "retrieved": "2026-12-06"
+    },
+    {
+      "title": "In a Holidaze",
+      "kind": "publicity still",
+      "width": 1200,
+      "height": 639,
+      "bytes": 201094,
+      "alt": "Two people lie side by side beneath a decorated Christmas tree.",
+      "focus": "53% 46%",
+      "credit": "Bettina Strauss / Netflix",
+      "source_page": "https://www.netflix.com/tudum/features/holiday-movies-2026",
+      "source_image": "https://dnm.nflximg.net/api/v6/a01MIaQTUgSJoLaS_OCn68Eg3hU/AAAAQbtQMhS8YyI6M9RqfOV-a5tPCPEJ_nLTOyQS_DUyGa2HCTxg5PfEuL5pmZJPax6w5KMSfQuQivAI4gbdaYC6TWH4n7bTIytpOzx_UbsTB3Wo09ZACZIFW1NQmy-LqFDLYsh4rSMKlgR6_UkPEE53XXGc.png?r=c90",
+      "source_dimensions": [
+        1200,
+        639
+      ],
+      "source_sha256": "81438c41bb658ed9c64d57ed79c7fe67028116d3254cf241d27a3f649d12062b",
+      "retrieved": "2026-12-06"
+    },
+    {
+      "title": "Guarding Stars",
+      "kind": "publicity still",
+      "width": 1200,
+      "height": 800,
+      "bytes": 121815,
+      "alt": "Hannah stands outdoors in winter clothing with the night lights behind her.",
+      "focus": "55% 40%",
+      "credit": "Netflix Tudum; individual photographer not specified for this still",
+      "source_page": "https://www.netflix.com/tudum/articles/leighton-meester-jared-padalecki-bodyguard-adaptation-cast-news-movie-name",
+      "source_image": "https://dnm.nflximg.net/api/v6/a01MIaQTUgSJoLaS_OCn68Eg3hU/AAAAQdB7xKm8XKIXUqsILaRuMXxF_1LUym6dW1JHtrKRunCyTIeNBtNjpCdfRjOApYzD9Qr-rOh8JJcUUKk2o4WXz_vhAeerX0f69RZ-W8GS6_qXZaFTnavcTBVXrLWXeNNv8L7oRLudeTWT46St6vmpqsby.png?r=ed5",
+      "source_dimensions": [
+        1200,
+        800
+      ],
+      "source_sha256": "a42df05a1734605d4248cc4c8df604c0512524767690853072a91aac73976490",
+      "retrieved": "2026-12-06"
+    },
+    {
+      "title": "Toy Story 5",
+      "kind": "publicity still",
+      "width": 1300,
+      "height": 730,
+      "bytes": 110141,
+      "alt": "Woody and Buzz look up at the green Lilypad tablet.",
+      "focus": "42% 51%",
+      "credit": "Photo courtesy of Pixar. © 2026 Disney/Pixar. All Rights Reserved.",
+      "source_page": "https://movies.disney.com/Toy-Story-5",
+      "source_image": "https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_toystory5_6_b89f2798.jpeg?region=0%2C0%2C1300%2C730",
+      "source_dimensions": [
+        1300,
+        730
+      ],
+      "source_sha256": "fb6f6fb501ed9496a796ef9766d71d43eabc0eb1f62ee3ef1e73e98e1ac88c58",
+      "retrieved": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Transition studies · PrompTugal Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#201b1e;--panel:#2d2429;--ink:#faf1e7;--secondary:#cbbfc2;--line:#51444b;--accent:#e7f887;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}[hidden],html[data-studio-embedded] .standalone,html[data-studio-embed] .standalone{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+main{width:min(1150px,100%);margin:auto;padding:clamp(16px,3vw,42px)}
+a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.standalone{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:24px}.standalone strong{font-size:17px;font-weight:650;letter-spacing:-.04em}.version{border:0;background:none;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:38px}
+.release{padding:1.2rem;border:1px solid var(--line);margin:0 0 20px;max-width:670px}.release h2{font:400 28px/1.15 var(--serif);margin:0}.release li{margin:.3rem 0}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:22px}.heading h1{font:400 clamp(2.3rem,5vw,4.35rem)/.99 var(--serif);letter-spacing:-.065em;margin:0}.heading h1 em{font-weight:400;color:#dcbeb9}.heading p{margin:.65rem 0 0;color:var(--secondary);font-size:clamp(.84rem,1.6vw,1rem)}.heading p span{color:#e7d5c8;margin:0 .25rem}.heading time,.numeric{font:500 .77rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}.heading time{color:var(--secondary);white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(235px,.86fr);align-items:start;gap:clamp(16px,3vw,42px)}
+.monitor{min-width:0}.frames{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.frames.comparing{grid-template-columns:repeat(2,minmax(0,1fr))}.frames figure{margin:0;min-width:0}.frames canvas{width:100%;display:block;aspect-ratio:4/3;background:var(--panel)}.frames figcaption{margin:.45rem 0 .2rem;color:var(--secondary);font-size:12px}
+.against{margin:.45rem 0;display:flex;align-items:center;gap:8px;color:var(--secondary);font-size:13px}.against select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px;min-height:36px}.against select:focus-visible{outline:3px solid var(--accent)}
+.transport{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.scrubline{display:flex;align-items:center;gap:12px}.scrubline output{min-width:5.6em;text-align:right;color:#e7dfda}input[type=range]{flex:1;min-width:0;accent-color:var(--accent);height:32px;margin:0;cursor:pointer}
+.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.action{min-height:44px;font-size:13px;padding:.5rem .8rem;border:1px solid var(--line);border-radius:4px;background:transparent}.action.primary{min-width:78px;background:var(--accent);color:#262621;border-color:var(--accent);font-weight:700}.action:hover,.choice:hover{border-color:#a09499}.action[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.methods h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin:0 0 .65rem}.choices{display:grid;gap:7px}.choice{border:1px solid var(--line);border-radius:4px;padding:8px;display:flex;align-items:center;text-align:left;gap:12px;min-height:58px;background:transparent}.choice[aria-pressed=true]{border-color:var(--accent);background:#302f27}.choice canvas{width:54px;max-width:23%;height:41px;object-fit:cover;flex-shrink:0}.choice strong{font-weight:650;font-size:14px;line-height:1.2}.choice .mark{margin-left:auto;width:9px;height:9px;flex-shrink:0;border-radius:50%;border:1px solid #897e83}.choice[aria-pressed=true] .mark{background:var(--accent);border-color:var(--accent)}.note{border-top:1px solid var(--line);padding-top:12px;margin:15px 0;color:#ddcfd0;font-size:14px}.credit{font-size:12px;color:#b6a8af;line-height:1.45;margin:1.4rem 0 0}.credit summary{cursor:pointer;display:list-item;width:max-content;min-height:30px;text-decoration:underline;text-underline-offset:3px}.credit p{margin:1px 0 8px}.error{color:#ffc5c1}
+@media(min-width:850px) and (max-height:850px){
+.layout{grid-template-columns:minmax(0,min(63%,max(310px,calc((100dvh - 330px)*1.33)))) minmax(235px,1fr)}
+html[data-studio-embedded] .layout,html[data-studio-embed] .layout{grid-template-columns:minmax(0,min(63%,max(310px,calc((100dvh - 250px)*1.33)))) minmax(235px,1fr)}
+}
+@media(max-width:670px){main{padding:16px}.heading{margin-bottom:16px}.heading time{display:none}.layout{grid-template-columns:minmax(0,1fr);gap:18px}.methods{width:100%}.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.choice{flex-direction:column;align-items:start;gap:5px;padding:6px}.choice canvas{width:100%;max-width:none;height:auto;aspect-ratio:2.3/1}.choice strong{font-size:12px}.choice .mark{display:none}.note{margin:10px 0 0}.credit{margin-top:10px}}
+</style>
+</head>
+<body>
+<main>
+<div class="standalone"><strong>PrompTugal Studio</strong><button class="version" id="version" aria-expanded="false" aria-controls="release">Release details</button></div>
+<section id="release" class="release standalone-details" aria-label="Release details" hidden><h2 id="release-title"></h2><p id="release-summary"></p><ul id="release-changes"></ul><a id="studio-release">Open this release in the studio</a></section>
+<header class="heading">
+<div><h1>Transition <em>studies.</em></h1><p>Home Alone <span aria-label="into">→</span> The Man with the Bag</p></div>
+<time>00:16–00:19</time>
+</header>
+<div class="layout">
+<section class="monitor" aria-label="Transition preview">
+<div class="frames" id="frames">
+<figure><canvas id="main-frame" width="800" height="600" aria-label="Selected edit preview">Preview of the two Christmas film stills.</canvas><figcaption id="main-caption" hidden></figcaption></figure>
+<figure id="second" hidden><canvas id="reference-frame" width="800" height="600" aria-label="Comparison edit preview">Comparison at the same film time.</canvas><figcaption id="reference-caption"></figcaption></figure>
+</div>
+<label class="against" id="against-wrap" hidden>Compare against <select id="against"><option value="lid">Box-lid reveal</option><option value="bauble">Bauble iris</option><option value="dissolve" selected>Cross-dissolve</option></select></label>
+<p role="status" id="error" class="error" hidden></p>
+<div class="transport">
+<div class="scrubline"><input id="seek" type="range" min="0" max="72" value="30" step="1" aria-label="Scrub transition"><output id="clock" class="numeric" for="seek">00:17.25</output></div>
+<div class="actions"><button class="action primary" id="play" type="button">Play</button><button class="action" id="restart" type="button">Replay</button><button class="action" id="compare" type="button" aria-pressed="false">Compare edits</button></div>
+</div>
+</section>
+<section class="methods" aria-labelledby="methods-title">
+<h2 id="methods-title">Choose a treatment</h2>
+<div class="choices" id="choices">
+<button class="choice" type="button" data-method="lid" aria-pressed="true"><canvas width="120" height="90" aria-hidden="true"></canvas><strong>Box-lid reveal</strong><span class="mark" aria-hidden="true"></span></button>
+<button class="choice" type="button" data-method="bauble" aria-pressed="false"><canvas width="120" height="90" aria-hidden="true"></canvas><strong>Bauble iris</strong><span class="mark" aria-hidden="true"></span></button>
+<button class="choice" type="button" data-method="dissolve" aria-pressed="false"><canvas width="120" height="90" aria-hidden="true"></canvas><strong>Cross-dissolve</strong><span class="mark" aria-hidden="true"></span></button>
+</div>
+<p id="method-note" class="note" aria-live="polite"></p>
+<details class="credit"><summary>Study and stills</summary><p>These picture-only studies use the same three seconds and source images. Use Compare edits to see a second treatment at the same instant.</p><p>Home Alone still published by The Walt Disney Company. The Man with the Bag cast portrait published by About Amazon / Prime Video. For private production review.</p></details>
+</section>
+</div>
+</main>
+<script id="release-data" type="application/json">__RELEASE__</script>
+<script id="still-data" type="application/json">__STILLS__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const release = JSON.parse(el('release-data').textContent);
+const versionButton = el('version');
+versionButton.textContent = release.version;
+versionButton.setAttribute('aria-label', 'Release details ' + release.version);
+el('release-title').textContent = release.version + ' · ' + release.title;
+el('release-summary').textContent = release.summary;
+release.changes.forEach(change => {
+  const item = document.createElement('li');
+  item.textContent = change;
+  el('release-changes').append(item);
+});
+el('studio-release').href = '../index.html#versions/' + release.version;
+versionButton.addEventListener('click', () => {
+  const show = el('release').hidden;
+  el('release').hidden = !show;
+  versionButton.setAttribute('aria-expanded', String(show));
+});
+function embedded() {
+  document.documentElement.dataset.studioEmbedded = '';
+  el('release').hidden = true;
+}
+const query = new URLSearchParams(location.search);
+if (query.get('embedded') === '1' || query.get('embed') === 'studio') embedded();
+window.addEventListener('message', event => {
+  if (event.source === parent && event.data?.type === 'studio-experiments-mounted') embedded();
+});
+
+const shots = JSON.parse(el('still-data').textContent).map(src => {
+  const image = new Image();
+  image.src = src;
+  return image;
+});
+const treatments = {
+  lid: {title:'Box-lid reveal', note:'The incoming portrait appears inside the pale lid in Kevin’s hands. Its four edges open out until the Christmas room fills the frame.'},
+  bauble: {title:'Bauble iris', note:'A round opening grows from the copper ornament on Kevin’s tree, carrying the eye from one set of Christmas lights to the next.'},
+  dissolve: {title:'Cross-dissolve', note:'The entire frame fades from Kevin to the cast portrait. Watch where the faces overlap during the middle of the handover.'}
+};
+const frameCount = 72;
+const fps = 24;
+let method = 'lid';
+let frame = Number(el('seek').value);
+let comparing = false;
+let ready = false;
+let playing = false;
+let animation;
+let startTime;
+
+function clamp(value) { return Math.min(1, Math.max(0, value)); }
+function ease(value) { const v = clamp(value); return v*v*(3-2*v); }
+function mix(a,b,t) { return a+(b-a)*t; }
+
+// Both source stills receive the same 4:3 monitor crop across treatments.
+function crop(ctx, image, x=0, y=0, width=ctx.canvas.width, height=ctx.canvas.height) {
+  const scale = Math.max(width/image.naturalWidth, height/image.naturalHeight);
+  const w = image.naturalWidth*scale, h = image.naturalHeight*scale;
+  ctx.drawImage(image, x+(width-w)/2, y+(height-h)/2, w,h);
+}
+
+// Corners traced clockwise on the 1024 × 770 Home Alone still.
+const corners = [[.493,.557],[.582,.596],[.594,.683],[.496,.648]];
+const fullFrame = [[-.01,-.01],[1.01,-.01],[1.01,1.01],[-.01,1.01]];
+
+function paint(canvas, treatment, at) {
+  if (!ready) return;
+  const ctx = canvas.getContext('2d');
+  const {width:w, height:h} = canvas;
+  const phase = ease((at / fps - .45) / 1.7);
+  crop(ctx, shots[0]);
+  if (phase <= 0) return;
+  if (phase >= 1) { crop(ctx, shots[1]); return; }
+  ctx.save();
+  let rect;
+  if (treatment === 'dissolve') {
+    ctx.globalAlpha = phase;
+  } else {
+    ctx.beginPath();
+    if (treatment === 'lid') {
+      const spread = ease((phase-.11)/.89);
+      const points = corners.map(([x,y], i) => [mix(x,fullFrame[i][0],spread)*w, mix(y,fullFrame[i][1],spread)*h]);
+      const xs = points.map(point => point[0]), ys = points.map(point => point[1]);
+      const left = Math.max(0,Math.min(...xs)), top = Math.max(0,Math.min(...ys));
+      rect = [left,top,Math.min(w,Math.max(...xs))-left,Math.min(h,Math.max(...ys))-top];
+      points.forEach(([px,py],i) => {
+        if (i === 0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      });
+      ctx.closePath();
+      ctx.globalAlpha = clamp(phase/.11);
+    } else {
+      const x = w*.261, y = h*.346;
+      const radius = Math.hypot(w-x,h-y);
+      ctx.arc(x,y,Math.max(.01,radius*phase),0,2*Math.PI);
+    }
+    ctx.clip();
+  }
+  if (rect) crop(ctx, shots[1], ...rect); else crop(ctx, shots[1]);
+  ctx.restore();
+}
+function reference() { return el('against').value; }
+function timeLabel() { return '00:' + (16+frame/fps).toFixed(2); }
+function render() {
+  paint(el('main-frame'), method, frame);
+  if (comparing) paint(el('reference-frame'), reference(), frame);
+  el('seek').value = frame;
+  el('seek').setAttribute('aria-valuetext', timeLabel() + ' film time');
+  el('clock').textContent = timeLabel();
+}
+function choose(next) {
+  method = next;
+  if (reference() === method) el('against').value = method === 'dissolve' ? 'lid' : 'dissolve';
+  Array.from(el('against').options).forEach(option => { option.disabled = option.value === method; });
+  document.querySelectorAll('[data-method]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.method === method));
+  });
+  el('method-note').textContent = treatments[method].note;
+  el('main-caption').textContent = treatments[method].title;
+  el('reference-caption').textContent = treatments[reference()].title;
+  render();
+}
+function pause() {
+  playing = false;
+  cancelAnimationFrame(animation);
+  el('play').textContent = frame === frameCount ? 'Replay' : 'Play';
+}
+function tick(now) {
+  frame = Math.min(frameCount, Math.floor((now-startTime)*fps/1000));
+  render();
+  if (frame === frameCount) pause(); else animation = requestAnimationFrame(tick);
+}
+function play(fromStart) {
+  if (!ready) return;
+  cancelAnimationFrame(animation);
+  if (fromStart || frame === frameCount) frame = 0;
+  startTime = performance.now() - frame*1000/fps;
+  playing = true;
+  el('play').textContent = 'Pause';
+  render();
+  animation = requestAnimationFrame(tick);
+}
+el('play').addEventListener('click', () => playing ? pause() : play(false));
+el('restart').addEventListener('click', () => play(true));
+el('seek').addEventListener('input', event => {
+  frame = Number(event.target.value);
+  pause();
+  render();
+});
+el('against').addEventListener('change', () => {
+  el('reference-caption').textContent = treatments[reference()].title;
+  render();
+});
+el('compare').addEventListener('click', () => {
+  comparing = !comparing;
+  el('frames').classList.toggle('comparing', comparing);
+  el('second').hidden = !comparing;
+  el('against-wrap').hidden = !comparing;
+  el('main-caption').hidden = !comparing;
+  el('compare').setAttribute('aria-pressed', String(comparing));
+  render();
+});
+document.querySelectorAll('[data-method]').forEach(button => {
+  button.addEventListener('click', () => choose(button.dataset.method));
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+window.addEventListener('pagehide', pause);
+choose(method);
+Promise.all(shots.map(image => image.decode())).then(() => {
+  ready = true;
+  document.querySelectorAll('[data-method]').forEach(button => {
+    paint(button.querySelector('canvas'), button.dataset.method, 31);
+  });
+  render();
+}).catch(() => {
+  el('error').hidden = false;
+  el('error').textContent = 'The study images could not be decoded. Reopen this page to try again.';
+});
+</script>
+</body>
+</html>

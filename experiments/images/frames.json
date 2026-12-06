@@ -1,0 +1,35 @@
+[
+  {
+    "file": "frames/01-parcel.jpg",
+    "title": "The parcel",
+    "beat": "Set-up",
+    "alt": "An ivory parcel tied with a green ribbon sits on a wooden table between a Christmas tree and a fire.",
+    "note": "Start on the narrow dark gap under the lid. Its sloping edge gives the camera a line to follow.",
+    "prompt": "Portrait cinematic production still, a single 2:3 frame from an original practical Christmas comedy set. An ivory cardboard gift box about the size of a shoebox sits on a worn dark-wood table, its forest-green grosgrain ribbon just loosened, lid raised a finger width at one corner. Close, low, three-quarter camera at the front right of the box. The deep blue of a frosted sash window, warm pinprick tree lights and an old British sitting room fall beautifully out of focus behind. The top lip of the lid makes a strong rising diagonal from lower left toward upper right, eye-catching in the central half of the picture. Hand-wrapped paper slightly bruised at the corners, funny small human imperfection. Restrained practical amber light against cool teal, photographic grain, authentic cinema lighting, photographic realism. The camera can follow the lid edge in the next shot. No people, typography, lettering, brands, borders or watermarks. A frame of a movie, not a poster or storyboard diagram.",
+    "source": "OpenAI image generation",
+    "production": "Tonight, we laugh.",
+    "created": "2026-12-06"
+  },
+  {
+    "file": "frames/02-lid.jpg",
+    "title": "Under the lid",
+    "beat": "Handover",
+    "alt": "A green ribbon crosses the underside of the raised lid. Through the opening, a brass lamp lights a tiny parcel on a workbench.",
+    "note": "Move close enough for the lid to hide the room. Let the lamp come into view through the gap before the camera crosses it.",
+    "prompt": "Portrait 2:3 single still, a spectacular yet physically plausible in-camera transition in an original British Christmas comedy. Extreme macro from under the lid of an ivory paper-covered gift box on a dark oak table. The underside of the cardboard lid fills the upper-left of frame, its tactile pale lip cutting a crisp diagonal rising from left to right across the exact middle. A single narrow ribbed forest-green ribbon curves alongside it. Beyond the slit, in the lower-right, one glimpses an inviting unfamiliar miniature parcel-sorting workshop: one warm brass desk lamp, a row of tiny square parcel silhouettes, a touch of cool teal twilight through windows. Graphic composition with generous dark and light shapes, foreground in sharp macro focus, softer but readable destination beyond. Cinematic tactile photorealism and fine film grain, motivated practical tungsten light. The aperture is formed entirely by the physical lid. No magic glitter, text, logos, actors, borders or watermark.",
+    "source": "OpenAI image generation",
+    "production": "Tonight, we laugh.",
+    "created": "2026-12-06"
+  },
+  {
+    "file": "frames/03-workshop.jpg",
+    "title": "The sorting room",
+    "beat": "Reveal",
+    "alt": "A ribboned parcel rests beside a brass bell at the top of a wooden chute in a teal-painted workshop.",
+    "note": "Match the slope of the lid to the chute. A beat on the bell gives the parcel a comic landing.",
+    "prompt": "A vertical 2:3 single cinematic production still from an original British Christmas comedy. The payoff after passing under a gift-box lid: the camera emerges into a wonderfully idiosyncratic small-scale parcel-sorting workshop. A broad pale wooden chute runs on a rising diagonal from the lower left toward upper right, where an ivory paper-wrapped shoebox tied in forest-green grosgrain ribbon has come to rest against a little brass bell. On the adjacent sorting shelf stand rows of parcels, each wrapped with human imperfections. Teal-painted timber, frosted tall sash windows, one angled amber task lamp, worn brass fittings, tactile paper and wood. Camera at parcel height, confident deep composition, focal point near the middle and enough room for a close crop on a phone. Atmosphere is witty and inviting, photographed like a real handmade film set on 35mm with rich shadows. No people, writing, signs, brand marks, graphic overlay, snow effects or watermarks.",
+    "source": "OpenAI image generation",
+    "production": "Tonight, we laugh.",
+    "created": "2026-12-06"
+  }
+]

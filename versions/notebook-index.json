@@ -1,0 +1,18 @@
+{
+  "scope": "Vault Notebook releases",
+  "current": "v0.2.2",
+  "versions": [
+    {
+      "version": "v0.2.2",
+      "path": "versions/v0.2.2.json"
+    },
+    {
+      "version": "v0.2.1",
+      "path": "versions/v0.2.1.json"
+    },
+    {
+      "version": "v0.2.0",
+      "path": "versions/v0.2.0.md"
+    }
+  ]
+}

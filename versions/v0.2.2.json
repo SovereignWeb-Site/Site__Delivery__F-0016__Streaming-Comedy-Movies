@@ -1,0 +1,26 @@
+{
+  "version": "v0.2.2",
+  "date": "2026-12-06",
+  "commit": "obj-cas-imm-6e0902eae357",
+  "commit_role": "Vault commit containing the 540 × 960 screening encode",
+  "vault": "z4cfqj57",
+  "scope": "Vault Notebook screening release",
+  "reconstructed": false,
+  "title": "Watch promo opens a smaller screening copy.",
+  "summary": "The 64-second portrait cut plays from a 540 × 960 MP4. The 1080 × 1920 master is available in Files, and the interactive player still offers chapter navigation.",
+  "changes": [
+    "productions/uk-comedy-trailer/film/uk-comedy-screening.mp4 supplies the smaller screening copy.",
+    "index.html opens the screening copy and lists other uploaded instruction videos separately.",
+    "productions/uk-comedy-trailer/film/uk-comedy-promo.mp4 is the full-resolution master."
+  ],
+  "basis": [
+    {
+      "version": "v0.2.1",
+      "path": "versions/v0.2.1.json",
+      "commit": "obj-cas-imm-dee7baa8b656"
+    }
+  ],
+  "screening_sha256": "aade101f7c040277add416410839d6eab160225158c94e12a26731c852692509",
+  "notebook_commit": "obj-cas-imm-eb492f2495b7",
+  "verification": "productions/uk-comedy-trailer/reviews/tablet-playback.md"
+}

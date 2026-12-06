@@ -1,0 +1,8 @@
+.vault/*
+!.vault/app.json
+.sg_vault/
+.vault-settings.json
+.env
+.env.*
+__pycache__/
+*.py[cod]

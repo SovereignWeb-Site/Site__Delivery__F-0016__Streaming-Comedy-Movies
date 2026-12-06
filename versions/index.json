@@ -1,0 +1,36 @@
+{
+  "scope": "UK comedy video studio",
+  "current": "v0.2.3",
+  "versions": [
+    {
+      "version": "v0.2.3",
+      "date": "2026-12-06",
+      "title": "Three agents, one vault joins Screening.",
+      "path": "versions/v0.2.3.json"
+    },
+    {
+      "version": "v0.1.2",
+      "date": "2026-12-06",
+      "title": "A gift box opens onto a workshop.",
+      "path": "versions/v0.1.2.json"
+    },
+    {
+      "version": "v0.1.1",
+      "date": "2026-12-06",
+      "title": "The second film gets a production brief.",
+      "path": "versions/v0.1.1.json"
+    },
+    {
+      "version": "v0.1.0",
+      "date": "2026-12-06",
+      "title": "The film becomes the vault homepage.",
+      "path": "versions/v0.1.0.json"
+    }
+  ],
+  "archives": [
+    {
+      "title": "Vault Notebook",
+      "path": "versions/notebook-index.json"
+    }
+  ]
+}

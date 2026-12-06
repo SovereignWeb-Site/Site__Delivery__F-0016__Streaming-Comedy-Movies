@@ -1,0 +1,25 @@
+{
+  "version": "v0.1.2",
+  "date": "2026-12-06",
+  "title": "A gift box opens onto a workshop.",
+  "summary": "The Image Lab shows three original AI-generated concept frames for the handover from Home Alone to The Man with the Bag.",
+  "changes": [
+    "Select Image Lab in Experiments to see the parcel, the view under its lid and the sorting room side by side.",
+    "Open a frame to inspect its composition, read the proposed camera move and see its generation prompt.",
+    "The vault holds full-resolution JPEGs and prompts in experiments/images/ for the next edit."
+  ],
+  "vault": "z4cfqj57",
+  "scope": "UK comedy video studio",
+  "commit_subject": "v0.1.2 Add the gift-box storyboard to Image Lab",
+  "parent_commit": "obj-cas-imm-b5472b6915b2",
+  "reconstructed": false,
+  "files": [
+    "experiments/images/",
+    "index.html",
+    "admin/build.py",
+    "admin/check-version.py",
+    "VERSION",
+    "versions/index.json",
+    "versions/v0.1.2.json"
+  ]
+}

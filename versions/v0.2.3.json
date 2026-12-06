@@ -1,0 +1,30 @@
+{
+  "version": "v0.2.3",
+  "date": "2026-12-06",
+  "title": "Three agents, one vault joins Screening.",
+  "summary": "The first Three agents, one vault documentary is available alongside the comedy trailer. The vault release sequence now continues above the latest Notebook archive version.",
+  "changes": [
+    "Added a 78-second WebGL film about the QR handoffs, first shared commits, and iPad review.",
+    "The top-right badge points to the current published release. Archived releases retain their original labels.",
+    "The version gate rejects reversals and requires the current release to exceed the Notebook archive."
+  ],
+  "vault": "z4cfqj57",
+  "scope": "Video studio",
+  "commit_subject": "v0.2.3 Screen Three agents, one vault and restore increasing versions",
+  "parent_commit": "obj-cas-imm-125d2f93b2a2",
+  "reconstructed": false,
+  "files": [
+    "AGENTS.md",
+    "VERSION",
+    "admin/check-version.py",
+    "index.html",
+    "versions/index.json",
+    "versions/v0.2.3.json",
+    "productions/three-agents-one-vault/README.md",
+    "productions/three-agents-one-vault/film/",
+    "productions/uk-comedy-trailer/film/index.html",
+    "experiments/index.html",
+    "experiments/titles/index.html",
+    "experiments/images/index.html"
+  ]
+}
